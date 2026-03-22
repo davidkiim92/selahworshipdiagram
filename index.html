@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Worship Room — AV System Plan v7</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080c12;--bg2:#0d1219;--bg3:#111825;
+  --border:#1e2d42;--border2:#2a3d56;
+  --gold:#e8a845;--gold2:#f0c060;
+  --blue:#4a9eff;--teal:#2dd4aa;--red:#ff6b6b;--orange:#ff9944;--purple:#b88aff;
+  --text:#c8d4e8;--text2:#7a90aa;--text3:#4a5c70;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;min-height:100vh;}
+
+.hdr{background:var(--bg2);border-bottom:1px solid var(--border);padding:18px 30px 14px;display:flex;align-items:flex-end;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.hdr .ey{font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:3px;}
+.hdr h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(22px,3vw,36px);letter-spacing:.06em;line-height:1;}
+.hdr h1 span{color:var(--gold);}
+.hdr-meta{font-family:'IBM Plex Mono',monospace;font-size:9px;line-height:1.85;color:var(--text2);text-align:right;}
+.hdr-meta strong{color:var(--text);}
+
+.tab-bar{display:flex;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 30px;overflow-x:auto;}
+.tbb{padding:10px 15px;font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;flex-shrink:0;}
+.tbb:hover{color:var(--text2);}
+.tbb.active{color:var(--gold);border-bottom-color:var(--gold);}
+
+.content{padding:18px 30px 44px;}
+.pane{display:none;}
+.pane.active{display:block;}
+
+.two-col{display:grid;grid-template-columns:1fr 280px;gap:18px;align-items:start;}
+.two-col-even{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;}
+.four-col{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+
+.svg-card{background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:12px 12px 8px;margin-bottom:13px;}
+.svg-card svg{display:block;width:100%;height:auto;}
+
+.sl{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.17em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.sl::after{content:'';flex:1;height:1px;background:var(--border);}
+.sl.blue{color:var(--blue);}
+.sl.teal{color:var(--teal);}
+.sl.purple{color:var(--purple);}
+
+.sel-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.sg{flex:1;min-width:150px;}
+.sg label{display:block;font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--text2);margin-bottom:4px;}
+.sg select{width:100%;background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:11px;padding:6px 8px;border-radius:3px;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237a90aa' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;}
+.sg select:focus{outline:none;border-color:var(--gold);}
+
+.spk-blk{border-radius:4px;padding:10px 11px;margin-bottom:7px;background:var(--bg3);border:1px solid var(--border);position:relative;overflow:hidden;}
+.spk-blk::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;}
+.spk-blk.main::before{background:var(--gold);}
+.spk-blk.cf::before{background:var(--blue);}
+.spk-blk.dl::before{background:var(--teal);}
+.spk-blk.sub::before{background:var(--purple);}
+.spk-tag{font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:2px;}
+.spk-blk.main .spk-tag{color:var(--gold);}
+.spk-blk.cf .spk-tag{color:var(--blue);}
+.spk-blk.dl .spk-tag{color:var(--teal);}
+.spk-blk.sub .spk-tag{color:var(--purple);}
+.spk-title{font-size:12.5px;font-weight:500;margin-bottom:5px;}
+.sr{display:flex;justify-content:space-between;font-size:9.5px;padding:2.5px 0;border-bottom:1px solid var(--border);color:var(--text2);}
+.sr:last-child{border:none;}
+.sr span:last-child{color:var(--text);font-weight:500;text-align:right;max-width:62%;}
+
+.note{border-radius:4px;padding:8px 11px;font-size:10px;line-height:1.6;margin-bottom:7px;border:1px solid;}
+.note.gold{background:rgba(232,168,69,.05);border-color:rgba(232,168,69,.18);color:#b8945a;}
+.note.gold strong{display:block;font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:2px;}
+.note.blue{background:rgba(74,158,255,.05);border-color:rgba(74,158,255,.18);color:#6aaeef;}
+.note.blue strong{display:block;font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:2px;}
+.note.teal{background:rgba(45,212,170,.05);border-color:rgba(45,212,170,.18);color:#4dc4a4;}
+.note.teal strong{display:block;font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:2px;}
+.note.red{background:rgba(255,107,107,.05);border-color:rgba(255,107,107,.18);color:#e08080;}
+.note.red strong{display:block;font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:2px;}
+.note.orange{background:rgba(255,153,68,.05);border-color:rgba(255,153,68,.18);color:#d4904a;}
+.note.orange strong{display:block;font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin-bottom:2px;}
+.note.purple{background:rgba(184,138,255,.05);border-color:rgba(184,138,255,.18);color:#a87ae0;}
+.note.purple strong{display:block;font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--purple);margin-bottom:2px;}
+
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px;}
+.stat{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:9px;text-align:center;}
+.stat .n{font-family:'Bebas Neue',sans-serif;font-size:22px;line-height:1;color:var(--gold);}
+.stat .l{font-size:7.5px;font-family:'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--text2);margin-top:2px;}
+
+.legend{display:flex;flex-wrap:wrap;gap:5px 14px;padding-top:7px;border-top:1px solid var(--border);}
+.li{display:flex;align-items:center;gap:5px;font-size:9.5px;color:var(--text2);}
+.li-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.li-sq{width:12px;height:7px;border-radius:2px;flex-shrink:0;}
+
+.reco-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:11px;margin-top:9px;}
+.reco-card{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:13px;position:relative;overflow:hidden;transition:border-color .2s;}
+.reco-card::before{content:'';position:absolute;left:0;top:0;right:0;height:3px;}
+.reco-card.gold::before{background:linear-gradient(90deg,var(--gold),var(--gold2));}
+.reco-card.blue::before{background:linear-gradient(90deg,#378ADD,var(--blue));}
+.reco-card.teal::before{background:linear-gradient(90deg,#1D9E75,var(--teal));}
+.reco-card.sel-cf{border-color:var(--blue);}
+.reco-card.sel-dl{border-color:var(--teal);}
+.reco-card.sel-both{border-color:var(--gold);}
+.reco-role{font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--text2);margin-bottom:2px;}
+.reco-name{font-size:16px;font-weight:600;margin-bottom:2px;}
+.reco-card.gold .reco-name{color:var(--gold);}
+.reco-card.blue .reco-name{color:var(--blue);}
+.reco-card.teal .reco-name{color:var(--teal);}
+.reco-sub{font-size:10px;color:var(--text2);margin-bottom:7px;font-style:italic;}
+.rr{display:flex;justify-content:space-between;font-size:10px;padding:2.5px 0;border-bottom:1px solid var(--border);color:var(--text2);}
+.rr:last-child{border:none;}
+.rr span:last-child{color:var(--text);font-weight:500;}
+.badge{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:7px;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:2px;margin-top:6px;}
+.reco-card.gold .badge{background:rgba(232,168,69,.12);color:var(--gold);}
+.reco-card.blue .badge{background:rgba(74,158,255,.12);color:var(--blue);}
+.reco-card.teal .badge{background:rgba(45,212,170,.12);color:var(--teal);}
+.pros-cons{margin-top:7px;font-size:10px;}
+.pro{color:#5de8a0;padding:1px 0;display:flex;gap:4px;align-items:baseline;}
+.con{color:#ff7070;padding:1px 0;display:flex;gap:4px;align-items:baseline;}
+.pro::before{content:'✓';font-size:8px;flex-shrink:0;}
+.con::before{content:'✗';font-size:8px;flex-shrink:0;}
+.sel-btns{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;}
+.sel-btn{background:var(--bg2);border:1px solid var(--border2);color:var(--text2);font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:3px;cursor:pointer;transition:all .15s;}
+.sel-btn:hover{background:var(--bg3);color:var(--text);border-color:var(--gold);}
+
+.mount-warn{display:inline-flex;align-items:center;gap:5px;background:rgba(255,153,68,.08);border:1px solid rgba(255,153,68,.28);border-radius:3px;padding:4px 8px;font-family:'IBM Plex Mono',monospace;font-size:7.5px;color:var(--orange);margin-bottom:9px;}
+
+.acc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px;margin-top:8px;}
+.acc-card{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:11px;}
+.acc-card h4{font-size:11.5px;font-weight:500;margin-bottom:2px;color:var(--text);}
+.acc-card .asub{font-size:8.5px;color:var(--text2);margin-bottom:4px;font-family:'IBM Plex Mono',monospace;}
+.acc-card .awhy{font-size:10px;color:var(--text2);line-height:1.6;}
+.acc-card .aprice{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--gold);margin-top:5px;}
+
+.budget{background:rgba(232,168,69,.04);border:1px solid rgba(232,168,69,.16);border-radius:4px;padding:12px;font-size:10.5px;line-height:1.8;color:var(--text2);margin-top:14px;}
+.budget strong{color:var(--gold);}
+
+.cur-sel{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:7px 11px;margin-bottom:9px;font-size:9.5px;display:flex;gap:14px;flex-wrap:wrap;}
+.cur-sel span{color:var(--text2);}
+.cur-sel strong{color:var(--text);}
+.dot-s{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:3px;}
+
+.ang-table{width:100%;border-collapse:collapse;font-size:10.5px;margin-bottom:12px;}
+.ang-table th{font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text2);padding:6px 8px;border-bottom:1px solid var(--border);text-align:left;}
+.ang-table td{padding:6px 8px;border-bottom:1px solid var(--border);color:var(--text2);}
+.ang-table td:first-child{color:var(--text);font-weight:500;}
+.ang-table td.warn{color:var(--red);}
+.ang-table td.ok{color:var(--orange);}
+.ang-table td.good{color:var(--teal);}
+.ang-table td.best{color:var(--gold);}
+.ang-table tr.rec{background:rgba(232,168,69,.04);}
+
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:13px;}
+.cmp-box{border-radius:4px;padding:10px;border:1px solid;}
+.cmp-box.good{background:rgba(45,212,170,.04);border-color:rgba(45,212,170,.18);}
+.cmp-box.info{background:rgba(74,158,255,.04);border-color:rgba(74,158,255,.18);}
+.cmp-box h4{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.11em;text-transform:uppercase;margin-bottom:5px;}
+.cmp-box.good h4{color:var(--teal);}
+.cmp-box.info h4{color:var(--blue);}
+.cmp-box p{font-size:10px;color:var(--text2);line-height:1.55;margin-top:4px;}
+.cmp-box p strong{color:var(--text);}
+
+@media(max-width:800px){
+  .two-col{grid-template-columns:1fr;}
+  .stat-grid{grid-template-columns:repeat(2,1fr);}
+  .cmp,.two-col-even,.three-col,.four-col{grid-template-columns:1fr;}
+  .hdr{flex-direction:column;align-items:flex-start;gap:7px;}
+  .hdr-meta{text-align:left;}
+  .content{padding:14px 12px 32px;}
+  .tab-bar,.hdr{padding-left:12px;padding-right:12px;}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div>
+    <div class="ey">Sound System Design · v7</div>
+    <h1>Worship Room <span>AV Plan</span></h1>
+  </div>
+  <div class="hdr-meta">
+    <div><strong>Room:</strong> 36′2″ × 39′4″ · 9′ drop · 14′ structure</div>
+    <div><strong>Mains:</strong> QSC K12.2 · Stage lip · 7.5ft recommended</div>
+    <div><strong>TVs:</strong> 55″, center at 8.5ft from side walls</div>
+    <div><strong>Delays:</strong> Repositioned to 6ft from walls — better side coverage</div>
+  </div>
+</div>
+
+<div class="tab-bar">
+  <div class="tbb active" onclick="showTab('floor',this)">Floor Plan</div>
+  <div class="tbb" onclick="showTab('side',this)">Side View</div>
+  <div class="tbb" onclick="showTab('angles',this)">Angles &amp; TV Guide</div>
+  <div class="tbb" onclick="showTab('compare',this)">Position Comparison</div>
+  <div class="tbb" onclick="showTab('reco',this)">Speaker Recs</div>
+  <div class="tbb" onclick="showTab('acc',this)">Mounting &amp; Accessories</div>
+</div>
+
+<!-- ══════════════ FLOOR PLAN ══════════════ -->
+<div class="content pane active" id="pane-floor">
+<div class="two-col">
+<div>
+  <div class="sel-row">
+    <div class="sg"><label>Main Speaker Position</label>
+      <select id="mp-f" onchange="syncAll('f','mp')">
+        <option value="4">4ft — clear of TVs, weak coverage</option>
+        <option value="6">6ft — clear of TVs, decent</option>
+        <option value="7.5" selected>7.5ft — 1ft TV clearance ★ recommended</option>
+        <option value="9">9ft — best acoustics, TV conflict</option>
+      </select>
+    </div>
+    <div class="sg"><label>Center Fill Speaker</label>
+      <select id="cf-f" onchange="syncAll('f','cf')">
+        <option value="k82">QSC K8.2 — 75°H×75°V</option>
+        <option value="cp8">QSC CP8 — 90°H×90°V ★ budget pick</option>
+        <option value="ads6t">QSC AD-S6T — 105° conical ⚠ passive/70V</option>
+        <option value="dbr10">Yamaha DBR10 — 90°H×60°V</option>
+        <option value="zlx8p">EV ZLX-8P — 90°H×60°V</option>
+        <option value="rcf">RCF NX 10-SMA — 60°H×40°V</option>
+        <option value="jbl">JBL PRX815W — 100°H×60°V</option>
+      </select>
+    </div>
+    <div class="sg"><label>Delay Speakers DL/DR</label>
+      <select id="dl-f" onchange="syncAll('f','dl')">
+        <option value="k82">QSC K8.2 — 75°H×75°V</option>
+        <option value="cp8">QSC CP8 — 90°H×90°V ★ budget pick</option>
+        <option value="ads6t">QSC AD-S6T — 105° conical ⚠ passive/70V</option>
+        <option value="dbr10">Yamaha DBR10 — 90°H×60°V</option>
+        <option value="zlx8p">EV ZLX-8P — 90°H×60°V</option>
+        <option value="rcf">RCF NX 10-SMA — 60°H×40°V</option>
+        <option value="jbl">JBL PRX815W — 100°H×60°V</option>
+      </select>
+    </div>
+    <div class="sg"><label>Seating Arrangement</label>
+      <select id="seat-f" onchange="syncAll('f','seat')">
+        <option value="A">A: 6 rows × 18 = 108 seats</option>
+        <option value="B">B: 7 rows × 18 = 126 seats</option>
+        <option value="C">C: 6 rows × 21 = 126 seats</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="svg-card">
+    <!--
+    ROOM COORDINATES (all in SVG pixels):
+    Scale: 1ft = 11.5px
+    Room: x=52..468 (416px = 36.17ft), y=22..474 (452px = 39.3ft)
+    Stage: y=22..134 (112px = 9.75ft)
+    Stage front line: y=134
+    Audience: y=134..474
+    Walkway: y=428..474 (46px = 4ft) — HARD BOUNDARY for chairs
+    Seating zone: y=134..428
+    First row: 10ft from stage = 115px → y=134+115=249
+    Side walls: x=52 (left), x=468 (right) — chairs must stay x=62..458
+
+    SPEAKER POSITIONS:
+    Main L: x = 52 + mp.ft*11.5, y=134
+    Main R: x = 468 - mp.ft*11.5, y=134
+    CF: x=260, y=134 (ceiling, stage lip)
+    DL: x = 52 + 6*11.5 = 52+69 = 121, y=350 (6ft from left wall)
+    DR: x = 468 - 69 = 399, y=350 (6ft from right wall)
+    Sub: x=260, y=157 (floor, center stage)
+
+    Delay speaker rationale:
+    Room is 36.2ft wide. Audience 25.6ft deep (y=249..428 at scale).
+    Two delays must cover full 36ft width from 19ft back.
+    Each covers half the room = 18ft. From 6ft in, a 75°H cone at 19ft depth
+    reaches: left edge = 6ft - 19*tan(37.5°) = 6 - 14.6 = -8.6ft (past left wall ✓)
+    and right edge = 6 + 19*tan(37.5°) = 6 + 14.6 = 20.6ft
+    So DL at 6ft covers from wall to 20.6ft — covers left block and center block well.
+    DR at 30.2ft (6ft from right) mirrors that. Good overlap in center.
+    Delays are ceiling speakers: in top-down view their footprint points TOWARD THE REAR WALL.
+    DL aimed at ~75° from left (i.e., direction toward room center = rightward and into audience)
+    In SVG top-view: DL at x=121, aimed toward room center x=260. Direction from DL to center:
+    angle = atan2(350-249, 260-121) = atan2(101, 139) = 36° from horizontal.
+    But for top-view floor plan, we show horizontal spread aimed toward room center.
+    DL top-view direction: pointing right-downward in SVG. We'll angle the cone toward x=260.
+    dirDeg for DL in SVG (0=right, 90=down): aim toward center right of room.
+    From (121,350) to (260,428 midpoint): dx=139, dy=30 → angle = atan2(30,139) = 12°.
+    Better: aim the DL toward the center of the audience. Audience center approx (260, 340).
+    From (121,350) to (260,340): dx=139, dy=-10 → atan2(-10,139) = -4° (nearly horizontal right).
+    Let's set DL aim direction as 8° (nearly horizontal, slightly downward in top view = toward back-right).
+    This shows the horizontal spread sweeping across the room width.
+    DR mirrors: aimed left, dir = 172°.
+
+    SEATING:
+    Chair: 16px wide, 19px tall (18in chair ≈ 17.4px; use 16+3gap = 19px step)
+    3 blocks, aisles between.
+    Room usable width: x=62..458 = 396px
+    Arrangement A: 6 chairs/block, 2 aisles 44px each → blockW=6*19-3=111, total=3*111+2*44=421 > 396. Adjust.
+      Use 5px gap between chairs: chair 16px + gap, step=19px.
+      Block of 6: 6*16 + 5*3 = 96+15=111px. Too wide with 44px aisles.
+      Scale down: use 14px wide chairs, 3px gap, step=17px. Block of 6 = 6*14+5*3=84+15=99px.
+      2 aisles at 40px: total = 3*99+2*40=297+80=377px ≤ 396 ✓
+      Center the group: offset = (396-377)/2 = 9.5 → start x = 62+9 = 71
+      Left block x: 71..170 (99px). Aisle1: 170..210. Center: 210..309. Aisle2: 309..349. Right: 349..448.
+      Right block right edge: 349+99=448 ≤ 458 ✓
+
+    Arrangement C: 7 chairs/block → blockW=7*17-3=116px? 7*14+6*3=98+18=116px.
+      total = 3*116+2*40=348+80=428 > 396. Use 34px aisles: 3*116+2*34=348+68=416 > 396.
+      Use 30px aisles: 3*116+2*30=408 > 396. Reduce chair width to 13px, step=16px.
+      7 chairs: 7*13+6*3=91+18=109px. total=3*109+2*30=327+60=387 ≤ 396 ✓
+      start x = 62 + (396-387)/2 = 62+4 = 66
+      Left: 66..175. Aisle1:175..205. Center:205..314. Aisle2:314..344. Right:344..453≤458 ✓
+
+    Rows pitch A/B: 32in=30.7px→31px. B: 7 rows.
+      A: 6 rows. y=249,280,311,342,373,404. Last row bottom: 404+19=423 < 428 ✓
+      B: 7 rows. y=249,278,307,336,365,394,423. Bottom: 423+19=442 > 428 ✗ → use 27px pitch.
+        y=249,276,303,330,357,384,411. Bottom: 411+19=430 > 428 ✗ → 26px pitch.
+        y=249,275,301,327,353,379,405. Bottom: 405+19=424 < 428 ✓
+      C: 6 rows, 31px pitch same as A: 249,280,311,342,373,404. Bottom: 423 < 428 ✓
+    -->
+    <svg id="floor-svg" viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="cpt" patternUnits="userSpaceOnUse" width="7" height="7"><rect width="7" height="7" fill="#1a2235"/><circle cx="3.5" cy="3.5" r=".65" fill="#222d42" opacity=".55"/></pattern>
+        <pattern id="wod" patternUnits="userSpaceOnUse" width="5" height="18"><rect width="5" height="18" fill="#1e1407"/><rect width="5" height="1" fill="#2c1c09" opacity=".85"/><rect width="5" height="1" y="9" fill="#2c1c09" opacity=".45"/></pattern>
+        <pattern id="htc" patternUnits="userSpaceOnUse" width="5" height="5"><rect width="5" height="5" fill="rgba(232,168,69,0.04)"/><line x1="0" y1="5" x2="5" y2="0" stroke="#BA7517" stroke-width=".6" opacity=".36"/></pattern>
+      </defs>
+      <!-- room carpet -->
+      <rect x="52" y="22" width="416" height="452" fill="url(#cpt)"/>
+      <!-- stage wood -->
+      <rect x="52" y="22" width="416" height="112" fill="url(#wod)"/>
+      <!-- stage front -->
+      <line x1="52" y1="134" x2="468" y2="134" stroke="#c47d1a" stroke-width="2"/>
+      <!-- apron -->
+      <path d="M187,134 L187,150 Q228,165 250,169 L310,169 Q332,165 333,150 L333,134 Z" fill="#1c1307" stroke="#c47d1a" stroke-width="1.1"/>
+      <!-- backdrop -->
+      <rect x="172" y="29" width="196" height="40" rx="2" fill="#371c05" stroke="#c47d1a" stroke-width="1.2" opacity=".85"/>
+      <text x="270" y="51" text-anchor="middle" fill="#c47d1a" font-family="'IBM Plex Mono',monospace" font-size="9" letter-spacing="2" opacity=".8">FEATURE WALL</text>
+      <!-- drums -->
+      <rect x="58" y="28" width="64" height="52" rx="3" fill="#150e06" stroke="#351f08" stroke-width="1"/>
+      <text x="90" y="58" text-anchor="middle" fill="#3e2a0c" font-family="'IBM Plex Mono',monospace" font-size="8">DRUMS</text>
+      <!-- podium -->
+      <rect x="260" y="143" width="16" height="20" rx="2" fill="#1a2b14" stroke="#3f5c30" stroke-width=".8"/>
+      <!-- TVs: center at 8.5ft = 8.5*11.5=97.75≈98px from wall. L: x=52+98=150. R: x=468-98=370 -->
+      <rect x="127" y="30" width="46" height="28" rx="2" fill="#0d1825" stroke="#3a5a7a" stroke-width="1.5"/>
+      <rect x="130" y="33" width="40" height="22" rx="1" fill="#0a1520" stroke="#1e3a55" stroke-width=".7"/>
+      <text x="150" y="46" text-anchor="middle" fill="#3a5a7a" font-family="'IBM Plex Mono',monospace" font-size="7">55″ TV</text>
+      <line x1="150" y1="58" x2="150" y2="70" stroke="#3a5a7a" stroke-width=".7" opacity=".5"/>
+      <rect x="347" y="30" width="46" height="28" rx="2" fill="#0d1825" stroke="#3a5a7a" stroke-width="1.5"/>
+      <rect x="350" y="33" width="40" height="22" rx="1" fill="#0a1520" stroke="#1e3a55" stroke-width=".7"/>
+      <text x="370" y="46" text-anchor="middle" fill="#3a5a7a" font-family="'IBM Plex Mono',monospace" font-size="7">55″ TV</text>
+      <line x1="370" y1="58" x2="370" y2="70" stroke="#3a5a7a" stroke-width=".7" opacity=".5"/>
+      <!-- TV center dim markers -->
+      <line x1="52" y1="16" x2="150" y2="16" stroke="rgba(58,90,122,.38)" stroke-width=".7"/>
+      <line x1="52" y1="13" x2="52" y2="19" stroke="rgba(58,90,122,.38)" stroke-width=".7"/>
+      <line x1="150" y1="13" x2="150" y2="19" stroke="rgba(58,90,122,.38)" stroke-width=".7"/>
+      <text x="101" y="12" text-anchor="middle" fill="#3a5a7a" font-family="'IBM Plex Mono',monospace" font-size="6.5">8.5ft TV ctr</text>
+      <!-- walkway -->
+      <rect x="52" y="428" width="416" height="46" fill="rgba(255,255,255,0.016)"/>
+      <line x1="52" y1="428" x2="468" y2="428" stroke="#2a3650" stroke-width="1.2" stroke-dasharray="5,4"/>
+      <text x="260" y="452" text-anchor="middle" fill="#2a3650" font-family="'IBM Plex Mono',monospace" font-size="7.5" letter-spacing="1.5">REAR WALKWAY  4ft</text>
+      <!-- doors -->
+      <rect x="52" y="442" width="28" height="24" rx="1" fill="#111520" stroke="#253040" stroke-width="1"/>
+      <line x1="66" y1="442" x2="66" y2="466" stroke="#253040" stroke-width=".7"/>
+      <path d="M52,442 Q52,430 66,430" stroke="#3a4e68" stroke-width=".7" fill="none" stroke-dasharray="2,2"/>
+      <path d="M66,442 Q66,430 80,430" stroke="#3a4e68" stroke-width=".7" fill="none" stroke-dasharray="2,2"/>
+      <text x="66" y="482" text-anchor="middle" fill="#3a4e68" font-family="'IBM Plex Mono',monospace" font-size="7">ENTRANCE</text>
+      <rect x="452" y="442" width="16" height="24" rx="1" fill="#111520" stroke="#253040" stroke-width="1"/>
+      <path d="M452,442 Q468,442 468,430" stroke="#3a4e68" stroke-width=".7" fill="none" stroke-dasharray="2,2"/>
+      <text x="460" y="482" text-anchor="middle" fill="#3a4e68" font-family="'IBM Plex Mono',monospace" font-size="7">HALL</text>
+      <!-- acoustic panels -->
+      <rect x="52" y="172" width="7" height="40" rx="1" fill="url(#htc)" stroke="rgba(232,168,69,.4)" stroke-width=".85"/>
+      <rect x="52" y="256" width="7" height="40" rx="1" fill="url(#htc)" stroke="rgba(232,168,69,.4)" stroke-width=".85"/>
+      <rect x="52" y="340" width="7" height="40" rx="1" fill="url(#htc)" stroke="rgba(232,168,69,.4)" stroke-width=".85"/>
+      <rect x="461" y="172" width="7" height="40" rx="1" fill="url(#htc)" stroke="rgba(232,168,69,.4)" stroke-width=".85"/>
+      <rect x="461" y="256" width="7" height="40" rx="1" fill="url(#htc)" stroke="rgba(232,168,69,.4)" stroke-width=".85"/>
+      <rect x="461" y="340" width="7" height="40" rx="1" fill="url(#htc)" stroke="rgba(232,168,69,.4)" stroke-width=".85"/>
+      <rect x="132" y="463" width="40" height="7" rx="1" fill="url(#htc)" stroke="rgba(232,168,69,.4)" stroke-width=".85"/>
+      <rect x="240" y="463" width="40" height="7" rx="1" fill="url(#htc)" stroke="rgba(232,168,69,.4)" stroke-width=".85"/>
+      <rect x="348" y="463" width="40" height="7" rx="1" fill="url(#htc)" stroke="rgba(232,168,69,.4)" stroke-width=".85"/>
+      <rect x="52" y="55" width="7" height="40" rx="1" fill="url(#htc)" stroke="rgba(232,168,69,.3)" stroke-width=".85"/>
+      <rect x="461" y="55" width="7" height="40" rx="1" fill="url(#htc)" stroke="rgba(232,168,69,.3)" stroke-width=".85"/>
+      <!-- dynamic layers — drawn by JS -->
+      <g id="f-cones"></g>
+      <g id="f-chairs"></g>
+      <g id="f-speakers"></g>
+      <!-- static dimension lines -->
+      <line x1="34" y1="134" x2="34" y2="249" stroke="rgba(74,158,255,.32)" stroke-width=".6" stroke-dasharray="3,2"/>
+      <line x1="30" y1="134" x2="38" y2="134" stroke="rgba(74,158,255,.32)" stroke-width=".6"/>
+      <line x1="30" y1="249" x2="38" y2="249" stroke="rgba(74,158,255,.32)" stroke-width=".6"/>
+      <text x="22" y="194" text-anchor="middle" fill="#4a9eff" font-family="'IBM Plex Mono',monospace" font-size="6.5" transform="rotate(-90,22,194)">10ft</text>
+      <!-- delay dim line (DL x=121, DR x=399, y=350) -->
+      <line x1="493" y1="134" x2="493" y2="350" stroke="rgba(45,212,170,.32)" stroke-width=".6" stroke-dasharray="3,2"/>
+      <line x1="489" y1="134" x2="497" y2="134" stroke="rgba(45,212,170,.32)" stroke-width=".6"/>
+      <line x1="489" y1="350" x2="497" y2="350" stroke="rgba(45,212,170,.32)" stroke-width=".6"/>
+      <text x="505" y="244" text-anchor="middle" fill="#2dd4aa" font-family="'IBM Plex Mono',monospace" font-size="6.5" transform="rotate(90,505,244)">19ft</text>
+      <!-- room width dim -->
+      <line x1="52" y1="526" x2="468" y2="526" stroke="rgba(255,255,255,.08)" stroke-width=".6"/>
+      <line x1="52" y1="522" x2="52" y2="530" stroke="rgba(255,255,255,.08)" stroke-width=".6"/>
+      <line x1="468" y1="522" x2="468" y2="530" stroke="rgba(255,255,255,.08)" stroke-width=".6"/>
+      <text x="260" y="538" text-anchor="middle" fill="#3a5070" font-family="'IBM Plex Mono',monospace" font-size="7.5">36ft 2in</text>
+      <!-- walls drawn last (on top) -->
+      <rect x="52" y="22" width="416" height="452" fill="none" stroke="#1e2d42" stroke-width="5" rx="1" opacity=".8"/>
+      <rect x="52" y="22" width="416" height="452" fill="none" stroke="#2a3d56" stroke-width="1.2" rx="1"/>
+      <text x="260" y="14" text-anchor="middle" fill="#2a3d56" font-family="'IBM Plex Mono',monospace" font-size="7.5" letter-spacing="3">▲  STAGE  ▲</text>
+    </svg>
+    <div class="legend">
+      <div class="li"><div class="li-dot" style="background:#e8a845;"></div>Main L/R — QSC K12.2</div>
+      <div class="li"><div class="li-dot" style="background:#4a9eff;"></div>Center fill (ceiling, stage lip)</div>
+      <div class="li"><div class="li-dot" style="background:#2dd4aa;"></div>Delays DL/DR (ceiling, 6ft from walls)</div>
+      <div class="li"><div class="li-dot" style="background:#b88aff;"></div>Sub (KS112)</div>
+      <div class="li"><div class="li-sq" style="background:#0d1825;border:1px solid #3a5a7a;"></div>55″ TVs</div>
+      <div class="li"><div class="li-sq" style="background:rgba(232,168,69,.04);border:1px solid rgba(232,168,69,.38);"></div>Acoustic panels</div>
+    </div>
+  </div>
+
+  <div class="note teal">
+    <strong>Delay speakers — 6ft from walls, aimed toward back of room</strong>
+    Delays are at <strong style="color:var(--teal)">6ft from each side wall</strong>, 19ft from stage. These are ceiling speakers tilted toward the <strong style="color:var(--teal)">rear of the room</strong> (55° below horizontal). In the floor plan the footprints are compact ovals pointing toward the back wall — not sideways toward the center. The H coverage angle (75–100° depending on speaker) determines how wide the footprint is side-to-side at seat level.
+  </div>
+</div>
+
+<!-- sidebar -->
+<div>
+  <div class="cur-sel">
+    <div><span class="dot-s" style="background:#e8a845;"></span><span>Mains: </span><strong id="mp-cur-f">7.5ft ★</strong></div>
+    <div><span class="dot-s" style="background:#4a9eff;"></span><span>CF: </span><strong id="cf-cur-f">K8.2</strong></div>
+    <div><span class="dot-s" style="background:#2dd4aa;"></span><span>DL: </span><strong id="dl-cur-f">K8.2</strong></div>
+    <div><span class="dot-s" style="background:#e8a845;"></span><span>Seats: </span><strong id="seat-cur-f">108</strong></div>
+  </div>
+  <div id="f-main-spec"></div>
+  <div id="f-tv-note"></div>
+  <div id="f-cf-spec"></div>
+  <div id="f-dl-spec"></div>
+  <div class="spk-blk sub">
+    <div class="spk-tag">Subwoofer</div>
+    <div class="spk-title">QSC KS112 × 1 (expandable)</div>
+    <div class="sr"><span>Position now</span><span>Center stage, floor, behind apron</span></div>
+    <div class="sr"><span>Mode now</span><span>Set cardioid from day 1</span></div>
+    <div class="sr"><span>Adding 2nd unit</span><span>Directly behind · cardioid pair</span></div>
+    <div class="sr"><span>2-sub benefit</span><span>+6 dB · forward-only bass</span></div>
+    <div class="sr"><span>Crossover</span><span>80–100 Hz</span></div>
+  </div>
+  <div id="f-seat-note"></div>
+</div>
+</div>
+</div>
+
+<!-- ══════════════ SIDE VIEW ══════════════ -->
+<div class="content pane" id="pane-side">
+<div class="two-col">
+<div>
+  <div class="sel-row">
+    <div class="sg"><label>Center Fill</label>
+      <select id="cf-s" onchange="syncAll('s','cf')">
+        <option value="k82">QSC K8.2 — 75°×75°</option>
+        <option value="cp8">QSC CP8 — 90°×90° ★</option>
+        <option value="ads6t">QSC AD-S6T — 105° ⚠ passive/70V</option>
+        <option value="dbr10">Yamaha DBR10 — 90°×60°</option>
+        <option value="zlx8p">EV ZLX-8P — 90°×60°</option>
+        <option value="rcf">RCF NX 10-SMA — 60°×40°</option>
+        <option value="jbl">JBL PRX815W — 100°×60°</option>
+      </select>
+    </div>
+    <div class="sg"><label>Delay DL/DR</label>
+      <select id="dl-s" onchange="syncAll('s','dl')">
+        <option value="k82">QSC K8.2 — 75°×75°</option>
+        <option value="cp8">QSC CP8 — 90°×90° ★</option>
+        <option value="ads6t">QSC AD-S6T — 105° ⚠ passive/70V</option>
+        <option value="dbr10">Yamaha DBR10 — 90°×60°</option>
+        <option value="zlx8p">EV ZLX-8P — 90°×60°</option>
+        <option value="rcf">RCF NX 10-SMA — 60°×40°</option>
+        <option value="jbl">JBL PRX815W — 100°×60°</option>
+      </select>
+    </div>
+  </div>
+  <div class="svg-card">
+    <svg id="side-svg" viewBox="0 0 660 390" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="cpt2" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" fill="#1a2235"/><circle cx="3" cy="3" r=".55" fill="#222d42" opacity=".5"/></pattern>
+        <pattern id="wod2" patternUnits="userSpaceOnUse" width="4" height="16"><rect width="4" height="16" fill="#1e1407"/><rect width="4" height="1" fill="#2c1c09" opacity=".8"/></pattern>
+      </defs>
+      <!-- structure 5ft above ceiling -->
+      <line x1="60" y1="10" x2="493" y2="10" stroke="#1e3050" stroke-width="1" stroke-dasharray="8,4"/>
+      <text x="28" y="13" fill="#2a4060" font-family="'IBM Plex Mono',monospace" font-size="7">STRUCTURE</text>
+      <g opacity=".3">
+        <line x1="167" y1="10" x2="167" y2="52" stroke="#4a9eff" stroke-width=".8" stroke-dasharray="2,2"/>
+        <line x1="360" y1="10" x2="360" y2="52" stroke="#2dd4aa" stroke-width=".8" stroke-dasharray="2,2"/>
+        <text x="167" y="33" text-anchor="middle" fill="#3a6090" font-family="'IBM Plex Mono',monospace" font-size="6">5ft rig</text>
+        <text x="360" y="33" text-anchor="middle" fill="#3a6090" font-family="'IBM Plex Mono',monospace" font-size="6">5ft rig (DL: 6ft from wall)</text>
+      </g>
+      <!-- ceiling -->
+      <line x1="60" y1="52" x2="493" y2="52" stroke="#2a3d56" stroke-width="1.4"/>
+      <text x="27" y="55" fill="#3a5070" font-family="'IBM Plex Mono',monospace" font-size="7">9ft CEIL</text>
+      <!-- floor -->
+      <rect x="60" y="151" width="433" height="7" fill="#111825" stroke="#1e2d42" stroke-width="1"/>
+      <text x="27" y="155" fill="#3a5070" font-family="'IBM Plex Mono',monospace" font-size="7">FLOOR</text>
+      <!-- side walls -->
+      <line x1="60" y1="52" x2="60" y2="158" stroke="#2a3d56" stroke-width="1.5"/>
+      <line x1="493" y1="52" x2="493" y2="158" stroke="#2a3d56" stroke-width="1.5"/>
+      <!-- stage platform -->
+      <rect x="60" y="52" width="107" height="99" fill="url(#wod2)" stroke="#c47d1a" stroke-width="1"/>
+      <rect x="60" y="136" width="107" height="15" fill="#2a1808" stroke="#c47d1a" stroke-width="1"/>
+      <text x="113" y="100" text-anchor="middle" fill="#c47d1a" font-family="'IBM Plex Mono',monospace" font-size="8" letter-spacing="1">STAGE</text>
+      <rect x="167" y="151" width="326" height="4" fill="url(#cpt2)"/>
+      <!-- sub on stage floor -->
+      <rect x="245" y="130" width="26" height="21" rx="2" fill="#1a1040" stroke="#b88aff" stroke-width="1.4"/>
+      <text x="258" y="143" text-anchor="middle" fill="#b88aff" font-family="'IBM Plex Mono',monospace" font-size="6.5">SUB</text>
+      <!-- walkway -->
+      <rect x="449" y="52" width="44" height="103" fill="rgba(255,255,255,0.012)"/>
+      <line x1="449" y1="52" x2="449" y2="158" stroke="#2a3650" stroke-width="1" stroke-dasharray="4,3"/>
+      <!-- ear level -->
+      <line x1="167" y1="97" x2="493" y2="97" stroke="rgba(255,255,255,0.04)" stroke-width=".7" stroke-dasharray="4,3"/>
+      <text x="495" y="100" fill="#3a5070" font-family="'IBM Plex Mono',monospace" font-size="7" opacity=".5">ear</text>
+      <!-- chairs side profile -->
+      <g fill="#1a2640" stroke="#2a3e5e" stroke-width=".65">
+        <rect x="277" y="133" width="10" height="17" rx="1"/><rect x="277" y="113" width="10" height="20" rx="1"/>
+        <rect x="309" y="133" width="10" height="17" rx="1"/><rect x="309" y="113" width="10" height="20" rx="1"/>
+        <rect x="341" y="133" width="10" height="17" rx="1"/><rect x="341" y="113" width="10" height="20" rx="1"/>
+        <rect x="373" y="133" width="10" height="17" rx="1"/><rect x="373" y="113" width="10" height="20" rx="1"/>
+        <rect x="405" y="133" width="10" height="17" rx="1"/><rect x="405" y="113" width="10" height="20" rx="1"/>
+        <rect x="437" y="133" width="10" height="17" rx="1"/><rect x="437" y="113" width="10" height="20" rx="1"/>
+      </g>
+      <g fill="none" stroke="#2a3e5e" stroke-width=".75">
+        <circle cx="282" cy="103" r="6"/><circle cx="314" cy="103" r="6"/><circle cx="346" cy="103" r="6"/>
+        <circle cx="378" cy="103" r="6"/><circle cx="410" cy="103" r="6"/><circle cx="442" cy="103" r="6"/>
+      </g>
+      <text x="282" y="168" text-anchor="middle" fill="#2a4060" font-family="'IBM Plex Mono',monospace" font-size="7">R1</text>
+      <text x="314" y="168" text-anchor="middle" fill="#2a4060" font-family="'IBM Plex Mono',monospace" font-size="7">R2</text>
+      <text x="346" y="168" text-anchor="middle" fill="#2a4060" font-family="'IBM Plex Mono',monospace" font-size="7">R3</text>
+      <text x="378" y="168" text-anchor="middle" fill="#2a4060" font-family="'IBM Plex Mono',monospace" font-size="7">R4</text>
+      <text x="410" y="168" text-anchor="middle" fill="#2a4060" font-family="'IBM Plex Mono',monospace" font-size="7">R5</text>
+      <text x="442" y="168" text-anchor="middle" fill="#2a4060" font-family="'IBM Plex Mono',monospace" font-size="7">R6</text>
+      <!-- Main speaker stand + icon -->
+      <line x1="167" y1="57" x2="167" y2="151" stroke="#7a5010" stroke-width="1.5" opacity=".6"/>
+      <line x1="167" y1="137" x2="155" y2="151" stroke="#7a5010" stroke-width="1" opacity=".5"/>
+      <line x1="167" y1="137" x2="179" y2="151" stroke="#7a5010" stroke-width="1" opacity=".5"/>
+      <rect x="157" y="48" width="20" height="25" rx="3" fill="#1a1000" stroke="#e8a845" stroke-width="1.8"/>
+      <ellipse cx="167" cy="57" rx="5" ry="5" fill="none" stroke="#e8a845" stroke-width="1.2"/>
+      <circle cx="167" cy="57" r="1.5" fill="#e8a845"/>
+      <!-- Main coverage cone -->
+      <path d="M167,57 L493,52 L493,151 Z" fill="#e8a845" fill-opacity=".06" stroke="none"/>
+      <line x1="167" y1="57" x2="490" y2="87" stroke="#e8a845" stroke-width="1.1" stroke-dasharray="5,3" opacity=".45"/>
+      <text x="360" y="76" fill="#e8a845" font-family="'IBM Plex Mono',monospace" font-size="7.5" opacity=".5">5° below horiz · 75°V</text>
+      <!-- CF and DL speaker icons + dynamic cones -->
+      <g id="s-cf-cone"></g>
+      <g id="s-dl-cone"></g>
+      <rect x="159" y="46" width="16" height="14" rx="3" fill="#020810" stroke="#4a9eff" stroke-width="1.8"/>
+      <ellipse cx="167" cy="53" rx="4" ry="4" fill="none" stroke="#4a9eff" stroke-width="1.2"/>
+      <circle cx="167" cy="53" r="1.3" fill="#4a9eff"/>
+      <!-- DL at x=360 in side view (6ft from 30.2ft right = 360 in side coords where stage=167, 1ft=11px) -->
+      <!-- DL lateral position: 6ft from wall means in room 36.2ft wide, DL is at 6ft from left = x coord.
+           In side view we're looking from the side — so the DL speaker position along the depth axis is shown.
+           DL at 19ft from stage. Side view x = 167 + 19*11 = 167+209 = 376. Keep at 376. -->
+      <rect x="368" y="46" width="16" height="14" rx="3" fill="#021008" stroke="#2dd4aa" stroke-width="1.8"/>
+      <ellipse cx="376" cy="53" rx="4" ry="4" fill="none" stroke="#2dd4aa" stroke-width="1.2"/>
+      <circle cx="376" cy="53" r="1.3" fill="#2dd4aa"/>
+      <g id="s-cf-arc"></g>
+      <g id="s-dl-arc"></g>
+      <!-- dimension lines -->
+      <line x1="510" y1="52" x2="510" y2="151" stroke="rgba(255,255,255,.07)" stroke-width=".6"/>
+      <line x1="506" y1="52" x2="514" y2="52" stroke="rgba(255,255,255,.07)" stroke-width=".6"/>
+      <line x1="506" y1="151" x2="514" y2="151" stroke="rgba(255,255,255,.07)" stroke-width=".6"/>
+      <text x="528" y="104" text-anchor="middle" fill="#3a5070" font-family="'IBM Plex Mono',monospace" font-size="7.5" transform="rotate(90,528,104)">9ft ceiling</text>
+      <line x1="510" y1="10" x2="510" y2="52" stroke="rgba(255,255,255,.05)" stroke-width=".6"/>
+      <line x1="506" y1="10" x2="514" y2="10" stroke="rgba(255,255,255,.05)" stroke-width=".6"/>
+      <text x="528" y="33" text-anchor="middle" fill="#2a4060" font-family="'IBM Plex Mono',monospace" font-size="7" transform="rotate(90,528,33)">5ft struct.</text>
+      <line x1="128" y1="57" x2="128" y2="151" stroke="rgba(232,168,69,.26)" stroke-width=".6" stroke-dasharray="3,2"/>
+      <line x1="124" y1="57" x2="132" y2="57" stroke="rgba(232,168,69,.26)" stroke-width=".6"/>
+      <line x1="124" y1="151" x2="132" y2="151" stroke="rgba(232,168,69,.26)" stroke-width=".6"/>
+      <text x="116" y="107" text-anchor="middle" fill="#6a4010" font-family="'IBM Plex Mono',monospace" font-size="7" transform="rotate(-90,116,107)">8.5ft stand</text>
+      <line x1="60" y1="182" x2="167" y2="182" stroke="rgba(255,255,255,.07)" stroke-width=".6"/>
+      <line x1="60" y1="178" x2="60" y2="186" stroke="rgba(255,255,255,.07)" stroke-width=".6"/>
+      <line x1="167" y1="178" x2="167" y2="186" stroke="rgba(255,255,255,.07)" stroke-width=".6"/>
+      <text x="113" y="194" text-anchor="middle" fill="#3a5070" font-family="'IBM Plex Mono',monospace" font-size="7">9ft 9in stage</text>
+      <line x1="167" y1="202" x2="277" y2="202" stroke="rgba(74,158,255,.28)" stroke-width=".6" stroke-dasharray="3,2"/>
+      <line x1="167" y1="198" x2="167" y2="206" stroke="rgba(74,158,255,.28)" stroke-width=".6"/>
+      <line x1="277" y1="198" x2="277" y2="206" stroke="rgba(74,158,255,.28)" stroke-width=".6"/>
+      <text x="222" y="214" text-anchor="middle" fill="#4a9eff" font-family="'IBM Plex Mono',monospace" font-size="7">10ft row 1</text>
+      <line x1="167" y1="224" x2="376" y2="224" stroke="rgba(45,212,170,.28)" stroke-width=".6" stroke-dasharray="3,2"/>
+      <line x1="167" y1="220" x2="167" y2="228" stroke="rgba(45,212,170,.28)" stroke-width=".6"/>
+      <line x1="376" y1="220" x2="376" y2="228" stroke="rgba(45,212,170,.28)" stroke-width=".6"/>
+      <text x="271" y="236" text-anchor="middle" fill="#2dd4aa" font-family="'IBM Plex Mono',monospace" font-size="7">19ft to delays</text>
+      <line x1="60" y1="248" x2="493" y2="248" stroke="rgba(255,255,255,.06)" stroke-width=".6"/>
+      <line x1="60" y1="244" x2="60" y2="252" stroke="rgba(255,255,255,.06)" stroke-width=".6"/>
+      <line x1="493" y1="244" x2="493" y2="252" stroke="rgba(255,255,255,.06)" stroke-width=".6"/>
+      <text x="276" y="260" text-anchor="middle" fill="#3a5070" font-family="'IBM Plex Mono',monospace" font-size="7">39ft 4in</text>
+      <!-- legend -->
+      <text x="60" y="290" fill="#e8a845" font-size="9" font-family="'IBM Plex Mono',monospace">■</text><text x="72" y="290" fill="#7a90aa" font-size="7.5" font-family="'IBM Plex Mono',monospace"> Main L/R · stage lip · 8.5ft · 75°V · 5° below horiz</text>
+      <text x="60" y="304" fill="#4a9eff" font-size="9" font-family="'IBM Plex Mono',monospace">■</text><text id="s-cf-leg" x="72" y="304" fill="#7a90aa" font-size="7.5" font-family="'IBM Plex Mono',monospace"> CF · ceiling stage lip · 40° below horiz</text>
+      <text x="60" y="318" fill="#2dd4aa" font-size="9" font-family="'IBM Plex Mono',monospace">■</text><text id="s-dl-leg" x="72" y="318" fill="#7a90aa" font-size="7.5" font-family="'IBM Plex Mono',monospace"> Delays · 19ft back · 6ft from walls · 55° below horiz</text>
+      <text x="60" y="332" fill="#b88aff" font-size="9" font-family="'IBM Plex Mono',monospace">■</text><text x="72" y="332" fill="#7a90aa" font-size="7.5" font-family="'IBM Plex Mono',monospace"> KS112 sub · center stage floor</text>
+    </svg>
+  </div>
+</div>
+<div>
+  <div class="note gold"><strong>Main — 5° below horizontal</strong>8.5ft stand, 5° tilt lands at ear level across a 25–30ft throw. 75°V cone covers the front rows.</div>
+  <div class="note blue"><strong>Center fill — 40° below horizontal</strong>From 9ft at stage lip: axis hits ear level ~7ft into the audience — rows 1–3. Forward+down like a spotlight. Not straight down.</div>
+  <div class="note teal"><strong>Delays — 55° below horizontal</strong>From 9ft at 19ft back. Essentially pointing down with a slight lean toward the back rows. Correct for a 9ft ceiling. Covers rows 4–6.</div>
+  <div class="note teal"><strong>Why 6ft from walls (not 9ft) for delays?</strong>From 19ft back, a speaker at 6ft from the wall sweeps its cone from near the side wall all the way to the room center. Moving it 9ft in wastes half the cone covering the same center space as the other delay — leaving the outer seats thin on coverage. 6ft gives each delay "ownership" of its side of the room.</div>
+  <div class="note purple"><strong>Sub — single KS112</strong>Center stage at floor, behind apron. Set cardioid mode now so the second unit integrates cleanly later. Crossover at 80–100 Hz on both the mains (high-pass) and sub (low-pass).</div>
+  <div id="s-angle-summary"></div>
+</div>
+</div>
+</div>
+
+<!-- ══════════════ ANGLES & TV ══════════════ -->
+<div class="content pane" id="pane-angles">
+  <div class="sl">Main Speaker Position — TV Clearance &amp; Toe-In Required</div>
+  <p style="font-size:11px;color:var(--text2);margin-bottom:14px;">TV centers are at 8.5ft from each side wall. Speaker horn height on an 8.5ft stand matches the TV center height — so the horizontal clearance between speaker and TV is the key variable.</p>
+  <table class="ang-table">
+    <thead><tr><th>Position</th><th>TV clearance</th><th>TV sightline</th><th>Toe-in</th><th>Coverage quality</th><th>Bass boundary</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>4ft from wall</td><td class="good">+4.5ft clear</td><td class="good">Well clear</td><td class="warn">22–25°</td><td class="warn">Poor — center dead zone</td><td class="warn">Inside boundary — muddy</td><td class="warn">Not recommended</td></tr>
+      <tr><td>6ft from wall</td><td class="ok">+2.5ft clear</td><td class="ok">Clear</td><td class="ok">16–18°</td><td class="ok">Acceptable</td><td class="ok">Borderline</td><td class="ok">Workable</td></tr>
+      <tr class="rec"><td><strong style="color:var(--gold)">7.5ft ★</strong></td><td class="good">+1ft clear</td><td class="good">Just clears TVs</td><td class="good">12–14°</td><td class="good">Good — even 3-block</td><td class="good">Outside boundary</td><td class="best">Recommended</td></tr>
+      <tr><td>9ft from wall</td><td class="warn">−0.5ft conflict</td><td class="warn">Stand in front of TV</td><td class="best">8–10°</td><td class="best">Best coverage</td><td class="best">Fully clear</td><td class="ok">TV conflict</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sl" style="margin-top:4px;">Delay Speaker Lateral Position — Why 6ft</div>
+  <div class="cmp">
+    <div class="cmp-box info">
+      <h4>Old position: 9ft from walls (same as mains)</h4>
+      <p><strong>The problem:</strong> With mains at 7.5ft, aligning delays at 9ft means both delay speakers are positioned in the inner two-thirds of the room. Their cones, fired at 90° straight down in the floor plan view, both cover the same center zone heavily — while the outer seats of the left and right blocks are 9ft+ away from the nearest delay speaker. That's "throwing sound at nothing."</p>
+      <p style="margin-top:6px;"><strong>Result:</strong> The center of the room gets two overlapping delay cones. The outer blocks get less delay coverage than they should.</p>
+    </div>
+    <div class="cmp-box good">
+      <h4>New position: 6ft from walls — correct</h4>
+      <p><strong>The logic:</strong> The delays need to cover the full 36ft room width from 19ft back. Placing each one 6ft from its nearest wall puts it directly over the outer seating block. Its 75–90° horizontal cone then sweeps from near the wall all the way to the room center.</p>
+      <p style="margin-top:6px;"><strong>Coverage math:</strong> DL at 6ft from left wall, 75°H cone: sweeps from ~0ft to ~22ft across the room (covers left block fully + half of center block). DR mirrors. Overlap in center. Every seat gets delay coverage.</p>
+    </div>
+  </div>
+  <div class="note orange">
+    <strong>Practical note on delay aim in top view</strong>
+    In the floor plan, delay cones are shown angled slightly inward (toward room center). This is because from the ceiling, the delays aren't just pointing straight down — they have a slight rear lean (55° below horizontal = 35° from vertical) which means in the top view their horizontal spread fans forward and slightly inward. The actual aim point per seat is directly below the speaker at ear level.
+  </div>
+  <div class="note gold">
+    <strong>Recommendation: 7.5ft mains, 6ft delays</strong>
+    Mains at 7.5ft clears the TVs by 1ft and gives good 3-block coverage at 13° toe-in. Delays at 6ft from walls ensure each speaker "owns" its half of the room. These two positions are independent — the mains and delays don't need to share the same lateral position.
+  </div>
+</div>
+
+<!-- ══════════════ POSITION COMPARISON ══════════════ -->
+<div class="content pane" id="pane-compare">
+  <div class="sl">Main Speaker Position — Four Options</div>
+  <div class="four-col" style="margin-bottom:16px;">
+    <div class="svg-card">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:7.5px;color:var(--red);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;">4ft — not recommended</div>
+      <svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="5" width="110" height="140" fill="#0f1520" stroke="#1e2d42" stroke-width="1" rx="1"/>
+        <rect x="5" y="5" width="110" height="38" fill="#1e1407" opacity=".7"/>
+        <line x1="5" y1="43" x2="115" y2="43" stroke="#c47d1a" stroke-width="1"/>
+        <rect x="22" y="7" width="14" height="9" rx="1" fill="#0d1825" stroke="#3a5a7a" stroke-width=".9"/>
+        <rect x="84" y="7" width="14" height="9" rx="1" fill="#0d1825" stroke="#3a5a7a" stroke-width=".9"/>
+        <rect x="10" y="37" width="10" height="12" rx="2" fill="#1a1000" stroke="#ff6b6b" stroke-width="1.4"/>
+        <rect x="100" y="37" width="10" height="12" rx="2" fill="#1a1000" stroke="#ff6b6b" stroke-width="1.4"/>
+        <path d="M15,43 L5,145 L60,145 L15,43" fill="#ff6b6b" fill-opacity=".06" stroke="#ff6b6b" stroke-opacity=".2" stroke-width=".7"/>
+        <path d="M105,43 L60,145 L115,145 L105,43" fill="#ff6b6b" fill-opacity=".06" stroke="#ff6b6b" stroke-opacity=".2" stroke-width=".7"/>
+        <rect x="44" y="50" width="32" height="16" rx="1" fill="rgba(255,107,107,.12)" stroke="rgba(255,107,107,.3)" stroke-width=".7"/>
+        <text x="60" y="61" text-anchor="middle" fill="#ff6b6b" font-family="'IBM Plex Mono',monospace" font-size="5.5">DEAD ZONE</text>
+        <g fill="#1a2640" stroke="#2a3e5e" stroke-width=".5" opacity=".5"><rect x="8" y="70" width="104" height="7" rx="1"/><rect x="8" y="82" width="104" height="7" rx="1"/><rect x="8" y="94" width="104" height="7" rx="1"/><rect x="8" y="106" width="104" height="7" rx="1"/><rect x="8" y="118" width="104" height="7" rx="1"/><rect x="8" y="130" width="104" height="7" rx="1"/></g>
+        <text x="60" y="148" text-anchor="middle" fill="#3a5070" font-family="'IBM Plex Mono',monospace" font-size="6">4ft · 22° toe-in</text>
+      </svg>
+    </div>
+    <div class="svg-card">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:7.5px;color:var(--orange);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;">6ft — workable</div>
+      <svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="5" width="110" height="140" fill="#0f1520" stroke="#1e2d42" stroke-width="1" rx="1"/>
+        <rect x="5" y="5" width="110" height="38" fill="#1e1407" opacity=".7"/>
+        <line x1="5" y1="43" x2="115" y2="43" stroke="#c47d1a" stroke-width="1"/>
+        <rect x="22" y="7" width="14" height="9" rx="1" fill="#0d1825" stroke="#3a5a7a" stroke-width=".9"/>
+        <rect x="84" y="7" width="14" height="9" rx="1" fill="#0d1825" stroke="#3a5a7a" stroke-width=".9"/>
+        <rect x="16" y="37" width="10" height="12" rx="2" fill="#1a1000" stroke="#ff9944" stroke-width="1.4"/>
+        <rect x="94" y="37" width="10" height="12" rx="2" fill="#1a1000" stroke="#ff9944" stroke-width="1.4"/>
+        <path d="M21,43 L5,145 L68,145 L21,43" fill="#ff9944" fill-opacity=".05" stroke="#ff9944" stroke-opacity=".18" stroke-width=".7"/>
+        <path d="M99,43 L52,145 L115,145 L99,43" fill="#ff9944" fill-opacity=".05" stroke="#ff9944" stroke-opacity=".18" stroke-width=".7"/>
+        <rect x="46" y="55" width="28" height="14" rx="1" fill="rgba(255,153,68,.08)" stroke="rgba(255,153,68,.25)" stroke-width=".7"/>
+        <text x="60" y="64" text-anchor="middle" fill="#ff9944" font-family="'IBM Plex Mono',monospace" font-size="5">CTR DIP</text>
+        <g fill="#1a2640" stroke="#2a3e5e" stroke-width=".5" opacity=".5"><rect x="8" y="70" width="104" height="7" rx="1"/><rect x="8" y="82" width="104" height="7" rx="1"/><rect x="8" y="94" width="104" height="7" rx="1"/><rect x="8" y="106" width="104" height="7" rx="1"/><rect x="8" y="118" width="104" height="7" rx="1"/><rect x="8" y="130" width="104" height="7" rx="1"/></g>
+        <text x="60" y="148" text-anchor="middle" fill="#3a5070" font-family="'IBM Plex Mono',monospace" font-size="6">6ft · 17° toe-in</text>
+      </svg>
+    </div>
+    <div class="svg-card" style="border-color:var(--gold);">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:7.5px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;">7.5ft — recommended ★</div>
+      <svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="5" width="110" height="140" fill="#0f1520" stroke="#e8a845" stroke-width="1.2" rx="1"/>
+        <rect x="5" y="5" width="110" height="38" fill="#1e1407" opacity=".7"/>
+        <line x1="5" y1="43" x2="115" y2="43" stroke="#c47d1a" stroke-width="1"/>
+        <rect x="22" y="7" width="14" height="9" rx="1" fill="#0d1825" stroke="#3a5a7a" stroke-width=".9"/>
+        <rect x="84" y="7" width="14" height="9" rx="1" fill="#0d1825" stroke="#3a5a7a" stroke-width=".9"/>
+        <rect x="21" y="37" width="10" height="12" rx="2" fill="#1a1000" stroke="#e8a845" stroke-width="1.6"/>
+        <rect x="89" y="37" width="10" height="12" rx="2" fill="#1a1000" stroke="#e8a845" stroke-width="1.6"/>
+        <line x1="29" y1="15" x2="26" y2="15" stroke="#e8a845" stroke-width=".8"/><text x="33" y="18" fill="#e8a845" font-family="'IBM Plex Mono',monospace" font-size="5">1ft</text>
+        <path d="M26,43 L5,145 L76,145 L26,43" fill="#e8a845" fill-opacity=".07" stroke="#e8a845" stroke-opacity=".22" stroke-width=".8"/>
+        <path d="M94,43 L44,145 L115,145 L94,43" fill="#e8a845" fill-opacity=".07" stroke="#e8a845" stroke-opacity=".22" stroke-width=".8"/>
+        <rect x="45" y="60" width="30" height="14" rx="1" fill="rgba(232,168,69,.1)" stroke="rgba(232,168,69,.3)" stroke-width=".8"/>
+        <text x="60" y="69" text-anchor="middle" fill="#e8a845" font-family="'IBM Plex Mono',monospace" font-size="5.5">GOOD</text>
+        <g fill="#1a2640" stroke="#2a3e5e" stroke-width=".5" opacity=".5"><rect x="8" y="70" width="104" height="7" rx="1"/><rect x="8" y="82" width="104" height="7" rx="1"/><rect x="8" y="94" width="104" height="7" rx="1"/><rect x="8" y="106" width="104" height="7" rx="1"/><rect x="8" y="118" width="104" height="7" rx="1"/><rect x="8" y="130" width="104" height="7" rx="1"/></g>
+        <text x="60" y="148" text-anchor="middle" fill="#e8a845" font-family="'IBM Plex Mono',monospace" font-size="6">7.5ft · 13° toe-in ★</text>
+      </svg>
+    </div>
+    <div class="svg-card">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:7.5px;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;">9ft — TV conflict</div>
+      <svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="5" width="110" height="140" fill="#0f1520" stroke="#1e2d42" stroke-width="1" rx="1"/>
+        <rect x="5" y="5" width="110" height="38" fill="#1e1407" opacity=".7"/>
+        <line x1="5" y1="43" x2="115" y2="43" stroke="#c47d1a" stroke-width="1"/>
+        <rect x="22" y="7" width="14" height="9" rx="1" fill="#0d1825" stroke="#3a5a7a" stroke-width=".9"/>
+        <rect x="84" y="7" width="14" height="9" rx="1" fill="#0d1825" stroke="#3a5a7a" stroke-width=".9"/>
+        <rect x="25" y="37" width="10" height="12" rx="2" fill="#1a1000" stroke="#2dd4aa" stroke-width="1.4"/>
+        <line x1="29" y1="16" x2="29" y2="37" stroke="#ff6b6b" stroke-width="1" stroke-dasharray="2,1.5"/>
+        <text x="14" y="32" fill="#ff6b6b" font-family="'IBM Plex Mono',monospace" font-size="5">BLOCKS TV</text>
+        <rect x="85" y="37" width="10" height="12" rx="2" fill="#1a1000" stroke="#2dd4aa" stroke-width="1.4"/>
+        <line x1="91" y1="16" x2="91" y2="37" stroke="#ff6b6b" stroke-width="1" stroke-dasharray="2,1.5"/>
+        <path d="M30,43 L5,145 L80,145 L30,43" fill="#2dd4aa" fill-opacity=".05" stroke="#2dd4aa" stroke-opacity=".15" stroke-width=".8"/>
+        <path d="M90,43 L40,145 L115,145 L90,43" fill="#2dd4aa" fill-opacity=".05" stroke="#2dd4aa" stroke-opacity=".15" stroke-width=".8"/>
+        <rect x="43" y="63" width="34" height="14" rx="1" fill="rgba(45,212,170,.06)" stroke="rgba(45,212,170,.2)" stroke-width=".8"/>
+        <text x="60" y="72" text-anchor="middle" fill="#2dd4aa" font-family="'IBM Plex Mono',monospace" font-size="5">IDEAL OVERLAP</text>
+        <g fill="#1a2640" stroke="#2a3e5e" stroke-width=".5" opacity=".5"><rect x="8" y="70" width="104" height="7" rx="1"/><rect x="8" y="82" width="104" height="7" rx="1"/><rect x="8" y="94" width="104" height="7" rx="1"/><rect x="8" y="106" width="104" height="7" rx="1"/><rect x="8" y="118" width="104" height="7" rx="1"/><rect x="8" y="130" width="104" height="7" rx="1"/></g>
+        <text x="60" y="148" text-anchor="middle" fill="#3a5070" font-family="'IBM Plex Mono',monospace" font-size="6">9ft · 9° toe-in</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="cmp">
+    <div class="cmp-box good">
+      <h4>7.5ft — why it works</h4>
+      <p><strong>TV:</strong> 1ft horizontal clearance from TV center. At the same horn and TV height (8.5ft) there's minor visual overlap from far-outside seats — acceptable.</p>
+      <p><strong>Coverage:</strong> 13° toe-in feels natural. Each cone covers its 2 blocks with solid center overlap around rows 3–4.</p>
+      <p><strong>Bass:</strong> Outside the quarter-wavelength boundary zone for bass frequencies. Clean, even low end.</p>
+    </div>
+    <div class="cmp-box info">
+      <h4>Sub: 1 unit → 2 unit expansion</h4>
+      <p><strong>Now (1 × KS112):</strong> Center stage, floor, tucked behind apron. Set cardioid mode from day 1. Crossover 80–100 Hz on mains (high-pass) and sub (low-pass).</p>
+      <p><strong>Later (2 × KS112 cardioid pair):</strong> Second unit placed directly behind the first (2ft apart, same orientation). Delay second unit ~0.7ms, flip polarity. Result: +6 dB forward output, bass projects into audience only — no stage bleed, no drum monitor wash.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ RECO TAB ══════════════ -->
+<div class="content pane" id="pane-reco">
+  <div class="sl">Confirmed</div>
+  <div class="reco-grid" style="margin-bottom:18px;">
+    <div class="reco-card gold">
+      <div class="reco-role">Main L/R · Confirmed</div>
+      <div class="reco-name">QSC K12.2</div>
+      <div class="reco-sub">Gold standard for small-church mains</div>
+      <div class="rr"><span>H×V</span><span>75° × 75°</span></div>
+      <div class="rr"><span>Power</span><span>2000W Class D · 132 dB</span></div>
+      <div class="rr"><span>Position</span><span>7.5ft from walls · stage lip</span></div>
+      <div class="rr"><span>Price ea.</span><span>~$800 · ×2 = ~$1,600</span></div>
+      <span class="badge">✓ confirmed</span>
+    </div>
+    <div class="reco-card gold">
+      <div class="reco-role">Subwoofer · Recommended</div>
+      <div class="reco-name">QSC KS112</div>
+      <div class="reco-sub">Cardioid-capable · matches K12.2</div>
+      <div class="rr"><span>Power</span><span>2000W · 132 dB</span></div>
+      <div class="rr"><span>Cardioid mode</span><span>Yes — set from day 1</span></div>
+      <div class="rr"><span>Placement</span><span>Center stage floor · behind apron</span></div>
+      <div class="rr"><span>Expandable</span><span>Add 2nd for cardioid pair (+6 dB)</span></div>
+      <div class="rr"><span>Price ea.</span><span>~$900</span></div>
+      <span class="badge">add now or soon</span>
+    </div>
+  </div>
+
+  <div class="sl">Fill &amp; Delay — Select to update diagrams</div>
+  <div class="mount-warn">⚠ T-bar grid typically not load-rated for speakers — verify your ceiling grid manufacturer's spec before hanging any speaker. Always safety-cable to structure above.</div>
+  <div class="reco-grid">
+    <div class="reco-card blue" id="rc-cp8">
+      <div class="reco-role">★ Budget Pick · QSC Ecosystem · New Option</div>
+      <div class="reco-name">QSC CP8</div>
+      <div class="reco-sub">Lighter, cheaper K8.2 sibling — same QSC sound</div>
+      <div class="rr"><span>H×V</span><span>90° axisymmetric</span></div>
+      <div class="rr"><span>Power</span><span>1000W · 124 dB peak</span></div>
+      <div class="rr"><span>Weight</span><span>21.0 lbs</span></div>
+      <div class="rr"><span>Grid mount</span><span>Possible — verify grid rating</span></div>
+      <div class="rr"><span>Built-in delay</span><span>No — mixer channel required</span></div>
+      <div class="rr"><span>Price ea.</span><span>~$550 · ×3 = ~$1,650</span></div>
+      <div class="pros-cons">
+        <div class="pro">Same QSC tonal character as K12.2 mains</div>
+        <div class="pro">Slightly lighter than K8.2 at 21 lbs</div>
+        <div class="pro">Saves ~$150 vs K8.2 set (×3)</div>
+        <div class="pro">Optional yoke mount available (K-8-YOKE compatible)</div>
+        <div class="con">No on-board delay — needs mixer delay output per channel</div>
+        <div class="con">90° axisymmetric (not separate H/V) — fine for ceiling use</div>
+      </div>
+      <div class="sel-btns"><button class="sel-btn" onclick="sel('cp8','cf')">CF</button><button class="sel-btn" onclick="sel('cp8','dl')">Delays</button><button class="sel-btn" onclick="sel('cp8','both')">Both</button></div>
+      <span class="badge" id="b-cp8"></span>
+    </div>
+    <div class="reco-card gold" id="rc-ads6t" style="border-left:3px solid var(--orange);">
+      <div class="reco-role">Install-Grade · Passive · Read notes carefully</div>
+      <div class="reco-name" style="color:var(--orange);">QSC AD-S6T</div>
+      <div class="reco-sub">Purpose-built install speaker — different signal chain</div>
+      <div class="rr"><span>Coverage</span><span>105° conical (axisymmetric)</span></div>
+      <div class="rr"><span>Max SPL</span><span>116 dB peak</span></div>
+      <div class="rr"><span>Weight</span><span>13.6 lbs — lightest option by far</span></div>
+      <div class="rr"><span>Type</span><span>PASSIVE — needs external amp</span></div>
+      <div class="rr"><span>Signal</span><span>70V/100V or 8Ω — NOT XLR direct</span></div>
+      <div class="rr"><span>Mount</span><span>X-Mount system — purpose-built ceiling install</span></div>
+      <div class="rr"><span>Price ea.</span><span>~$250–300 · ×3 = ~$750–900</span></div>
+      <div class="rr"><span>Amp required</span><span>QSC CXD or 70V amp (~$600–1,200 extra)</span></div>
+      <div class="pros-cons">
+        <div class="pro">Lightest by far at 13.6 lbs — no grid concerns</div>
+        <div class="pro">X-Mount system is purpose-built for ceiling — most professional install</div>
+        <div class="pro">105° conical — widest even coverage, great for fills</div>
+        <div class="pro">Very discreet appearance — no logo, paintable</div>
+        <div class="con">PASSIVE — requires a 70V distribution amp (adds $600–1,200)</div>
+        <div class="con">Lower SPL (116 dB) vs active options (124–128 dB)</div>
+        <div class="con">DSP optimization needs Q-SYS or CXD platform (extra cost/complexity)</div>
+        <div class="con">Different system architecture than your K12.2 mains</div>
+      </div>
+      <div class="sel-btns"><button class="sel-btn" onclick="sel('ads6t','cf')">CF</button><button class="sel-btn" onclick="sel('ads6t','dl')">Delays</button><button class="sel-btn" onclick="sel('ads6t','both')">Both</button></div>
+      <span class="badge" id="b-ads6t" style="background:rgba(255,153,68,.12);color:var(--orange);"></span>
+    </div>
+    <div class="reco-card blue" id="rc-k82">
+      <div class="reco-role">★ Top Pick · QSC Ecosystem</div>
+      <div class="reco-name">QSC K8.2</div>
+      <div class="reco-sub">Same DSP as K12.2 — seamless matching</div>
+      <div class="rr"><span>H×V</span><span>75° × 75°</span></div>
+      <div class="rr"><span>Weight</span><span>21.6 lbs</span></div>
+      <div class="rr"><span>Grid mount</span><span>Possible — verify grid rating</span></div>
+      <div class="rr"><span>Built-in delay</span><span>Yes — on-board DSP</span></div>
+      <div class="rr"><span>Price ea.</span><span>~$600 · ×3 = ~$1,800</span></div>
+      <div class="pros-cons">
+        <div class="pro">Identical tonal character to K12.2</div>
+        <div class="pro">17ms delay set on-board — no mixer output needed</div>
+        <div class="con">Most expensive fill option per unit</div>
+      </div>
+      <div class="sel-btns"><button class="sel-btn" onclick="sel('k82','cf')">CF</button><button class="sel-btn" onclick="sel('k82','dl')">Delays</button><button class="sel-btn" onclick="sel('k82','both')">Both</button></div>
+      <span class="badge" id="b-k82"></span>
+    </div>
+    <div class="reco-card blue" id="rc-dbr10">
+      <div class="reco-role">Budget · Lightest</div>
+      <div class="reco-name">Yamaha DBR10</div>
+      <div class="reco-sub">Lightest active fill · wider 90°H spread</div>
+      <div class="rr"><span>H×V</span><span>90° × 60°</span></div>
+      <div class="rr"><span>Weight</span><span>19.8 lbs — lightest</span></div>
+      <div class="rr"><span>Grid mount</span><span>Possible — verify grid rating</span></div>
+      <div class="rr"><span>Built-in delay</span><span>No — mixer delay required</span></div>
+      <div class="rr"><span>Price ea.</span><span>~$400 · ×3 = ~$1,200</span></div>
+      <div class="pros-cons">
+        <div class="pro">Lightest — easiest ceiling install</div>
+        <div class="pro">Saves ~$600 vs K8.2 set</div>
+        <div class="pro">90°H — better lateral spread for fills</div>
+        <div class="con">No on-board delay — needs mixer delay output</div>
+      </div>
+      <div class="sel-btns"><button class="sel-btn" onclick="sel('dbr10','cf')">CF</button><button class="sel-btn" onclick="sel('dbr10','dl')">Delays</button><button class="sel-btn" onclick="sel('dbr10','both')">Both</button></div>
+      <span class="badge" id="b-dbr10"></span>
+    </div>
+    <div class="reco-card blue" id="rc-zlx8p">
+      <div class="reco-role">Mid-Range · App DSP</div>
+      <div class="reco-name">EV ZLX-8P</div>
+      <div class="reco-sub">Set delay from phone via Bluetooth</div>
+      <div class="rr"><span>H×V</span><span>90° × 60°</span></div>
+      <div class="rr"><span>Weight</span><span>20.7 lbs</span></div>
+      <div class="rr"><span>Grid mount</span><span>Possible — verify grid rating</span></div>
+      <div class="rr"><span>Built-in delay</span><span>Yes — EV QuickSmart BT app</span></div>
+      <div class="rr"><span>Price ea.</span><span>~$450 · ×3 = ~$1,350</span></div>
+      <div class="pros-cons">
+        <div class="pro">Adjust delay from floor via phone</div>
+        <div class="con">BT app required for DSP access</div>
+      </div>
+      <div class="sel-btns"><button class="sel-btn" onclick="sel('zlx8p','cf')">CF</button><button class="sel-btn" onclick="sel('zlx8p','dl')">Delays</button><button class="sel-btn" onclick="sel('zlx8p','both')">Both</button></div>
+      <span class="badge" id="b-zlx8p"></span>
+    </div>
+    <div class="reco-card teal" id="rc-rcf">
+      <div class="reco-role">Install-Grade · Narrow · Needs Rigging</div>
+      <div class="reco-name">RCF NX 10-SMA</div>
+      <div class="reco-sub">60° beam · purpose-built install speaker</div>
+      <div class="rr"><span>H×V</span><span>60° × 40°</span></div>
+      <div class="rr"><span>Weight</span><span>28 lbs — structure rigging</span></div>
+      <div class="rr"><span>Grid mount</span><span>No — must rig to structure</span></div>
+      <div class="rr"><span>Price ea.</span><span>~$700 · ×3 = ~$2,100</span></div>
+      <div class="pros-cons">
+        <div class="pro">Tightest beam — minimal stage mic spill</div>
+        <div class="con">28 lbs — must access structure above</div>
+        <div class="con">40°V — aim must be precise</div>
+      </div>
+      <div class="sel-btns"><button class="sel-btn" onclick="sel('rcf','cf')">CF</button><button class="sel-btn" onclick="sel('rcf','dl')">Delays</button><button class="sel-btn" onclick="sel('rcf','both')">Both</button></div>
+      <span class="badge" id="b-rcf"></span>
+    </div>
+    <div class="reco-card teal" id="rc-jbl">
+      <div class="reco-role">Wide Coverage · High Output · Needs Rigging</div>
+      <div class="reco-name">JBL PRX815W</div>
+      <div class="reco-sub">100°H — widest available · likely overkill</div>
+      <div class="rr"><span>H×V</span><span>100° × 60°</span></div>
+      <div class="rr"><span>Weight</span><span>38 lbs — structure rigging</span></div>
+      <div class="rr"><span>Grid mount</span><span>No — must rig to structure</span></div>
+      <div class="rr"><span>Price ea.</span><span>~$750 · ×3 = ~$2,250</span></div>
+      <div class="pros-cons">
+        <div class="pro">100°H — widest coverage available</div>
+        <div class="con">38 lbs — structure rigging only</div>
+        <div class="con">Likely too loud/bassy for 9ft ceiling</div>
+      </div>
+      <div class="sel-btns"><button class="sel-btn" onclick="sel('jbl','cf')">CF</button><button class="sel-btn" onclick="sel('jbl','dl')">Delays</button><button class="sel-btn" onclick="sel('jbl','both')">Both</button></div>
+      <span class="badge" id="b-jbl"></span>
+    </div>
+  </div>
+  <div class="budget">
+    <strong>Recommended — All-QSC:</strong> K12.2 ×2 ~$1,600 + K8.2 ×3 ~$1,800 + KS112 sub ~$900 + hardware ~$300 + cable ~$150 = <strong>~$4,750</strong><br>
+    Add 2nd KS112 sub later ~$900 = <strong>~$5,650 · </strong>Add DIY acoustic panels ~$350 = <strong>~$6,000 complete</strong><br>
+    <strong>Budget path:</strong> K12.2 ×2 + DBR10 ×3 + KS112 + hardware + cables = <strong>~$4,050</strong>
+  </div>
+</div>
+
+<!-- ══════════════ ACCESSORIES ══════════════ -->
+<div class="content pane" id="pane-acc">
+  <div class="two-col-even" style="margin-bottom:16px;">
+    <div class="svg-card">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:7.5px;color:var(--blue);letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px;">Method A — T-Bar Grid (verify load rating)</div>
+      <svg viewBox="0 0 280 175" xmlns="http://www.w3.org/2000/svg">
+        <line x1="10" y1="30" x2="270" y2="30" stroke="#2a3d56" stroke-width="3"/>
+        <line x1="140" y1="10" x2="140" y2="50" stroke="#2a3d56" stroke-width="3"/>
+        <rect x="100" y="24" width="80" height="8" rx="2" fill="#1e3050" stroke="#4a9eff" stroke-width="1.2"/>
+        <text x="140" y="31" text-anchor="middle" fill="#4a9eff" font-family="'IBM Plex Mono',monospace" font-size="7">SPREADER BAR</text>
+        <line x1="115" y1="32" x2="115" y2="48" stroke="#e8a845" stroke-width="1" stroke-dasharray="2,1.5"/>
+        <line x1="165" y1="32" x2="165" y2="48" stroke="#e8a845" stroke-width="1" stroke-dasharray="2,1.5"/>
+        <rect x="118" y="48" width="44" height="11" rx="2" fill="#111825" stroke="#4a7090" stroke-width="1"/>
+        <text x="140" y="56" text-anchor="middle" fill="#4a7090" font-family="'IBM Plex Mono',monospace" font-size="6.5">TILT BRACKET</text>
+        <rect x="110" y="59" width="60" height="42" rx="3" fill="#1a2640" stroke="#4a9eff" stroke-width="1.5"/>
+        <ellipse cx="140" cy="80" rx="13" ry="13" fill="none" stroke="#4a9eff" stroke-width="1.2"/>
+        <circle cx="140" cy="80" r="4.5" fill="#4a9eff" opacity=".5"/>
+        <line x1="140" y1="59" x2="100" y2="30" stroke="#ff6b6b" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="72" y="46" fill="#ff6b6b" font-family="'IBM Plex Mono',monospace" font-size="6.5">SAFETY CABLE</text>
+        <text x="72" y="56" fill="#ff6b6b" font-family="'IBM Plex Mono',monospace" font-size="6.5">(mandatory)</text>
+        <text x="10" y="15" fill="#2a3d56" font-family="'IBM Plex Mono',monospace" font-size="6.5">T-BAR — verify load rating before use</text>
+        <text x="140" y="118" text-anchor="middle" fill="#ff9944" font-family="'IBM Plex Mono',monospace" font-size="7">Spreader across 2 T-bars + safety cable</text>
+        <text x="140" y="130" text-anchor="middle" fill="#ff9944" font-family="'IBM Plex Mono',monospace" font-size="7">Always verify Armstrong/USG spec first</text>
+      </svg>
+    </div>
+    <div class="svg-card">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:7.5px;color:var(--teal);letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px;">Method B — Structure Rigging (5ft above)</div>
+      <svg viewBox="0 0 280 175" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="8" width="260" height="12" rx="2" fill="#1e3050" stroke="#2dd4aa" stroke-width="1.5"/>
+        <text x="140" y="17" text-anchor="middle" fill="#2dd4aa" font-family="'IBM Plex Mono',monospace" font-size="7">STRUCTURAL MEMBER</text>
+        <line x1="140" y1="20" x2="140" y2="68" stroke="#7a90aa" stroke-width="2.5"/>
+        <rect x="136" y="60" width="8" height="8" fill="#111825" stroke="#7a90aa" stroke-width="1"/>
+        <text x="158" y="38" fill="#7a90aa" font-family="'IBM Plex Mono',monospace" font-size="7">1/2in threaded rod</text>
+        <line x1="60" y1="68" x2="220" y2="68" stroke="#2a3d56" stroke-width="2" stroke-dasharray="8,4"/>
+        <text x="28" y="72" fill="#2a3d56" font-family="'IBM Plex Mono',monospace" font-size="7">9ft CEIL</text>
+        <path d="M115,68 L115,80 L165,80 L165,68" fill="none" stroke="#4a7090" stroke-width="1.5"/>
+        <text x="140" y="77" text-anchor="middle" fill="#4a7090" font-family="'IBM Plex Mono',monospace" font-size="6.5">YOKE BRACKET</text>
+        <rect x="110" y="80" width="60" height="42" rx="3" fill="#1a2640" stroke="#2dd4aa" stroke-width="1.5"/>
+        <ellipse cx="140" cy="101" rx="13" ry="13" fill="none" stroke="#2dd4aa" stroke-width="1.2"/>
+        <circle cx="140" cy="101" r="4.5" fill="#2dd4aa" opacity=".5"/>
+        <line x1="140" y1="80" x2="100" y2="20" stroke="#ff6b6b" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="66" y="52" fill="#ff6b6b" font-family="'IBM Plex Mono',monospace" font-size="6.5">SAFETY CABLE</text>
+        <text x="140" y="140" text-anchor="middle" fill="#3a5070" font-family="'IBM Plex Mono',monospace" font-size="7">Full angle adjust · any weight · most secure</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="sl">Grid Mount Accessories</div>
+  <div class="acc-grid">
+    <div class="acc-card"><h4>Unistrut spreader bar (48in)</h4><div class="asub">Load distribution across 2 T-bars</div><div class="awhy">Essential for any ceiling speaker. Bridges two T-bars creating a rigid mount point. Cut to length. Use M10 spring nuts. Check your specific grid load spec — spreader helps but the grid material is the governing limit.</div><div class="aprice">~$25–40 · need 3</div></div>
+    <div class="acc-card"><h4>Peerless-AV CMR-2 ceiling bracket</h4><div class="asub">Adjustable tilt 0–90°</div><div class="awhy">Clamps to spreader or T-bar. Sets the 40° (CF) and 55° (delays) aim angles. Includes M6/M8 thread adapters. The bracket is rated 30 lbs — but the ceiling grid, not the bracket, is the structural limit.</div><div class="aprice">~$35–55 each · need 3</div></div>
+    <div class="acc-card"><h4>Safety cable — 1/8in galvanized swaged loop</h4><div class="asub">Mandatory on every hung speaker</div><div class="awhy">Loop through speaker handle and around T-bar or structure. Non-negotiable — this is the failsafe if primary mount fails. Rated 340+ lbs. Use swaged ends, not bare wire or zip ties.</div><div class="aprice">~$8–15 per speaker · need 3</div></div>
+    <div class="acc-card"><h4>XLR + AC power per speaker</h4><div class="asub">Signal + power run together</div><div class="awhy">All active fill options need XLR signal and AC power at the ceiling. Run 14 AWG power + XLR in a cable clip along the T-bar grid. Budget ~50ft per speaker run.</div><div class="aprice">~$40–70 per run · need 3</div></div>
+    <div class="acc-card"><h4>Grid load verification — do this first</h4><div class="asub">Free — find your ceiling grid spec sheet</div><div class="awhy">Find your grid brand (Armstrong, Chicago Metallic, USG) and look up the load rating for your T-bar profile. If you cannot find a rated load, treat the grid as zero capacity and use structure rigging (Method B).</div><div class="aprice">Free · critical step</div></div>
+  </div>
+
+  <div class="sl" style="margin-top:16px;">Structure Rigging Accessories</div>
+  <div class="acc-grid">
+    <div class="acc-card"><h4>1/2in threaded rod (zinc-plated)</h4><div class="asub">5ft from structure to ceiling</div><div class="awhy">Thread through structural member. Double lock-nut + large washer above and below the structural connection. Rated over 200 lbs. Attach swivel coupler at bottom.</div><div class="aprice">~$10–18 per rod · need 3</div></div>
+    <div class="acc-card"><h4>Speaker yoke / U-bracket (model-specific)</h4><div class="asub">Check M10 insert location on your speaker</div><div class="awhy">QSC K8.2: K-8-YOKE (~$50). RCF NX 10-SMA: included. JBL PRX815W: M10 rear inserts. Allows full tilt before locking — critical for precise 40°/55° aim angles.</div><div class="aprice">~$30–80 depending on speaker</div></div>
+    <div class="acc-card"><h4>Swivel ceiling mount coupler</h4><div class="asub">360° rotation + tilt · rod to yoke</div><div class="awhy">Threads onto bottom of rod. Provides horizontal rotation (toe-in) and vertical tilt in one coupler. Chief or Peerless rated 100+ lbs. Tighten with wrench once aimed correctly.</div><div class="aprice">~$40–70 each · need 3</div></div>
+    <div class="acc-card"><h4>Safety cable — 3/16in galvanized</h4><div class="asub">Heavier gauge for heavier speakers</div><div class="awhy">Structural beam directly to hard point on cabinet. Zero slack. Swaged ends. Re-inspect every 6 months for wear or corrosion.</div><div class="aprice">~$15–25 per speaker · custom cut</div></div>
+    <div class="acc-card"><h4>Lock nuts + lock washers (1/2in)</h4><div class="asub">Prevent vibration-loosening</div><div class="awhy">Nylon lock nuts or Nord-Lock washers on every threaded connection. Double-nut the structural top. Check every 6 months. Speaker vibration will loosen standard nuts over time.</div><div class="aprice">~$5–10 per mount · hardware store</div></div>
+    <div class="acc-card"><h4>Ceiling escutcheon plate</h4><div class="asub">Covers ceiling tile hole</div><div class="awhy">Decorative ring around the threaded rod where it passes through the tile. White or black to match your T-bar grid. Makes the installation look finished and professional.</div><div class="aprice">~$5–10 each · need 3</div></div>
+  </div>
+
+  <div class="budget">
+    <strong>Complete — All-QSC recommended:</strong> K12.2 ×2 ~$1,600 + K8.2 ×3 ~$1,800 + KS112 ×1 ~$900 + mounting ~$300 + cabling ~$150 + acoustic panels DIY ~$350 = <strong>~$5,100</strong><br>
+    Add 2nd KS112 sub = <strong>~$6,000 complete</strong> &nbsp;·&nbsp; <strong>Budget path (DBR10 fills):</strong> ~$4,500
+  </div>
+</div>
+
+<script>
+// ══════════ DATA ══════════
+const NS='http://www.w3.org/2000/svg';
+const SPK={
+  k82:  {h:75, v:75, name:'QSC K8.2',       wt:'21.6 lbs', mt:'Possible — verify grid rating', delay:'On-board DSP',         note:''},
+  cp8:  {h:90, v:90, name:'QSC CP8',         wt:'21.0 lbs', mt:'Possible — verify grid rating', delay:'Mixer channel required',note:'90° axisymmetric — no separate H/V'},
+  ads6t:{h:105,v:105,name:'QSC AD-S6T',      wt:'13.6 lbs', mt:'X-Mount — lightest, no grid concern', delay:'Needs 70V amp + external DSP (Q-SYS/CXD)',note:'PASSIVE — needs 70V amp'},
+  dbr10:{h:90, v:60, name:'Yamaha DBR10',    wt:'19.8 lbs', mt:'Possible — verify grid rating', delay:'Mixer channel required',note:''},
+  zlx8p:{h:90, v:60, name:'EV ZLX-8P',      wt:'20.7 lbs', mt:'Possible — verify grid rating', delay:'EV QuickSmart BT app', note:''},
+  rcf:  {h:60, v:40, name:'RCF NX 10-SMA',  wt:'28 lbs',   mt:'Structure rigging required',    delay:'On-board',             note:''},
+  jbl:  {h:100,v:60, name:'JBL PRX815W',     wt:'38 lbs',   mt:'Structure rigging required',    delay:'JBL Pro Connect app',  note:''},
+};
+const MPOS={
+  '4':  {ft:4,   toeIn:22, label:'4ft — not recommended', col:'#ff6b6b'},
+  '6':  {ft:6,   toeIn:17, label:'6ft — workable',        col:'#ff9944'},
+  '7.5':{ft:7.5, toeIn:13, label:'7.5ft — recommended ★', col:'#e8a845'},
+  '9':  {ft:9,   toeIn:9,  label:'9ft — TV conflict',     col:'#2dd4aa'},
+};
+// Seating configs — all row y-values pre-calculated to stay within y=249..427 boundary
+// Room SVG: stage lip y=134, first row y=249 (10ft), walkway starts y=428
+// Chair height 19px. Each row occupies y to y+19.
+// A: 6 rows @ 31px pitch. B: 7 rows @ 26px pitch. C: 6 rows @ 31px pitch, wider blocks.
+const SEAT={
+  A:{rows:6, rowY:[249,280,311,342,373,404], perBlock:6, cw:14, cg:3, aisleW:40,
+     startX:71, total:108, label:'6 rows × 18 seats = 108', pitchNote:'32in pitch — comfortable'},
+  B:{rows:7, rowY:[249,275,301,327,353,379,405], perBlock:6, cw:14, cg:3, aisleW:40,
+     startX:71, total:126, label:'7 rows × 18 seats = 126', pitchNote:'27in pitch — snug, code-legal'},
+  C:{rows:6, rowY:[249,280,311,342,373,404], perBlock:7, cw:13, cg:3, aisleW:30,
+     startX:66, total:126, label:'6 rows × 21 seats = 126', pitchNote:'32in pitch, 7 chairs/block, 28in aisles'},
+};
+
+let cfK='k82', dlK='k82', mpK='7.5', seatK='A';
+
+function syncAll(src,type){
+  if(type==='cf') cfK=document.getElementById('cf-'+src).value;
+  if(type==='dl') dlK=document.getElementById('dl-'+src).value;
+  if(type==='mp') mpK=document.getElementById('mp-'+src).value;
+  if(type==='seat') seatK=document.getElementById('seat-'+src).value;
+  doSync(); doRedraw();
+}
+function sel(k,role){
+  if(role==='cf'||role==='both') cfK=k;
+  if(role==='dl'||role==='both') dlK=k;
+  doSync(); doRedraw();
+}
+
+function doSync(){
+  ['cf-f','cf-s'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=cfK;});
+  ['dl-f','dl-s'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=dlK;});
+  const mpf=document.getElementById('mp-f');if(mpf)mpf.value=mpK;
+  const sf=document.getElementById('seat-f');if(sf)sf.value=seatK;
+  const mp=MPOS[mpK],cf=SPK[cfK],dl=SPK[dlK],s=SEAT[seatK];
+
+  // cur labels
+  el('mp-cur-f',mp.label); el('cf-cur-f',cf.name); el('dl-cur-f',dl.name); el('seat-cur-f',s.total+' seats');
+
+  // main spec sidebar
+  html('f-main-spec',`<div class="spk-blk main"><div class="spk-tag">Mains · L &amp; R · QSC K12.2</div><div class="spk-title" style="color:${mp.col}">${mp.label}</div><div class="sr"><span>From side walls</span><span style="color:${mp.col}">${mp.ft}ft</span></div><div class="sr"><span>Toe-in angle</span><span>${mp.toeIn}°</span></div><div class="sr"><span>Stand height</span><span>8.5ft</span></div><div class="sr"><span>Vertical aim</span><span>5° below horiz</span></div><div class="sr"><span>TV clearance</span><span style="color:${mp.ft>=9?'#ff6b6b':'#2dd4aa'}">${mp.ft>=9?'Conflict — stand in front of TV':'+'+(8.5-mp.ft).toFixed(1)+'ft clear of TV'}</span></div></div>`);
+
+  // TV note
+  html('f-tv-note',mp.ft>=9
+    ?`<div class="note red"><strong>TV sightline conflict at 9ft</strong>Stand at 8.5ft horn height is directly in front of TV center (also 8.5ft). See Angles &amp; TV Guide tab for solutions.</div>`
+    :mp.ft>=7
+    ?`<div class="note teal"><strong>TV clearance: ${(8.5-mp.ft).toFixed(1)}ft</strong>Speakers are ${(8.5-mp.ft).toFixed(1)}ft toward center from TV screen center. Minimal overlap. Recommended position.</div>`
+    :`<div class="note orange"><strong>TV clearance: ${(8.5-mp.ft).toFixed(1)}ft</strong>Clear of TVs but coverage quality reduced. See Position Comparison tab.</div>`);
+
+  const cfWarn = cfK==='ads6t' ? '<div class="sr" style="color:var(--orange)"><span>⚠ Signal type</span><span>PASSIVE — needs 70V amp</span></div>' : '';
+  html('f-cf-spec',`<div class="spk-blk cf"><div class="spk-tag">Center Fill · ${cf.name}</div><div class="sr"><span>Coverage</span><span>${cf.h===cf.v?cf.h+'° conical':cf.h+'° × '+cf.v+'°'}</span></div><div class="sr"><span>Weight</span><span>${cf.wt}</span></div><div class="sr"><span>Mount</span><span>${cf.mt}</span></div>${cfWarn}</div>`);
+  const dlWarn = dlK==='ads6t' ? '<div class="sr" style="color:var(--orange)"><span>⚠ Signal type</span><span>PASSIVE — needs 70V amp</span></div>' : '';
+  html('f-dl-spec',`<div class="spk-blk dl"><div class="spk-tag">Delays DL/DR · ${dl.name}</div><div class="sr"><span>H×V</span><span>${dl.h===dl.v?dl.h+'° conical':dl.h+'° × '+dl.v+'°'}</span></div><div class="sr"><span>Position</span><span>6ft from each side wall</span></div><div class="sr"><span>Delay setting</span><span>17 ms</span></div>${dlWarn}</div>`);
+  html('f-seat-note',`<div class="note blue"><strong>Seating ${seatK}: ${s.total} seats</strong>${s.label} · ${s.pitchNote}</div>`);
+
+  // side view angle summaries
+  html('s-angle-summary',`<div class="note blue"><strong>CF: ${cf.name}</strong>${cf.h}°H × ${cf.v}°V · aimed 40° below horiz · ${cf.v}°V cone covers rows 1–3</div><div class="note teal"><strong>Delays: ${dl.name}</strong>${dl.h}°H × ${dl.v}°V · aimed 55° below horiz · ${dl.v}°V cone covers rows 4–6</div>`);
+  const scl=document.getElementById('s-cf-leg');if(scl)scl.textContent=` CF: ${cf.name} · ${cf.h}°H × ${cf.v}°V · 40° below horiz`;
+  const sdl=document.getElementById('s-dl-leg');if(sdl)sdl.textContent=` Delays: ${dl.name} · ${dl.h}°H × ${dl.v}°V · 55° below horiz · 6ft from walls`;
+
+  // reco badges
+  Object.keys(SPK).forEach(k=>{
+    const b=document.getElementById('b-'+k);
+    const c=document.getElementById('rc-'+k);
+    if(!b||!c)return;
+    const isCF=k===cfK,isDL=k===dlK;
+    b.textContent=isCF&&isDL?'✓ CF + Delays':isCF?'✓ Center Fill':isDL?'✓ Delays':'';
+    c.classList.toggle('sel-both',isCF&&isDL);
+    c.classList.toggle('sel-cf',isCF&&!isDL);
+    c.classList.toggle('sel-dl',isDL&&!isCF);
+  });
+}
+function el(id,t){const e=document.getElementById(id);if(e)e.textContent=t;}
+function html(id,h){const e=document.getElementById(id);if(e)e.innerHTML=h;}
+
+function doRedraw(){drawFloor();drawSide();}
+
+// ══════════ FLOOR PLAN ══════════
+// Room: x=52..468, y=22..474. Stage lip: y=134. Walkway: y=428..474.
+// Scale 1ft = 11.5px
+// Main L: x = 52 + mp.ft*11.5
+// Main R: x = 468 - mp.ft*11.5
+// CF: x=260, y=134 (ceiling at stage lip)
+// DL: x = 52 + 6*11.5 = 52+69 = 121, y=350 (6ft from left wall, 19ft from stage)
+// DR: x = 468 - 69 = 399, y=350 (6ft from right wall)
+// Sub: x=260, y=157 (floor center stage)
+// Chairs: drawn strictly within x=62..456 and y=249..423
+
+function drawFloor(){
+  const conesG=document.getElementById('f-cones');clr(conesG);
+  const chairsG=document.getElementById('f-chairs');clr(chairsG);
+  const spkG=document.getElementById('f-speakers');clr(spkG);
+  const mp=MPOS[mpK],cf=SPK[cfK],dl=SPK[dlK],s=SEAT[seatK];
+  const Lx=52+mp.ft*11.5, Rx=468-mp.ft*11.5;
+
+  // ── Coverage cones ──
+  // Main L: aimed into audience (SVG down = toward audience = 90°), toe-in toward center
+  fanF(conesG,Lx,134,75,90-mp.toeIn,340,'#e8a845',.07);
+  fanF(conesG,Rx,134,75,90+mp.toeIn,340,'#e8a845',.07);
+  // CF: ceiling stage lip, horizontal spread aimed into audience
+  fanF(conesG,260,134,cf.h,90,220,'#4a9eff',.11);
+  // DL at (121,350): ceiling speaker aimed ~55° below horizontal with rear tilt.
+  // In top-down view, a ceiling speaker tilted toward the BACK of the room (toward rear wall)
+  // appears as a footprint elongated TOWARD THE REAR (downward in SVG = toward back wall = 90°).
+  // The footprint center lands ~6-7ft behind the speaker toward the rear wall.
+  // Width at ear level (9ft ceiling, 55° tilt, 75°H): ~10-12ft wide side-to-side.
+  // We draw this as a short forward/rear fan (V footprint), not a sideways horizontal fan.
+  // In SVG top-view: 90° = toward rear wall. H spread of 75° fans left/right of that axis.
+  // Use a shorter length since the footprint is compact (ceiling height limits spread).
+  fanF(conesG,121,350,dl.h,90,120,'#2dd4aa',.13);
+  // DR at (399,350): same — aimed toward rear wall = 90° in SVG
+  fanF(conesG,399,350,dl.h,90,120,'#2dd4aa',.13);
+
+  // ── Speakers ──
+  mainIcon(spkG,Lx,134,mp.col,'L');
+  mainIcon(spkG,Rx,134,mp.col,'R');
+  ceilIcon(spkG,260,134,'#4a9eff','CF');
+  ceilIcon(spkG,121,350,'#2dd4aa','DL');
+  ceilIcon(spkG,399,350,'#2dd4aa','DR');
+  subIcon(spkG,260,158);
+  dimH(spkG,52,Lx,108,mp.col,mp.ft+'ft from wall');
+
+  // DL/DR lateral dim annotations
+  dimH(spkG,52,121,358,'rgba(45,212,170,.45)','6ft');
+  dimH(spkG,399,468,358,'rgba(45,212,170,.45)','6ft');
+
+  // ── Chairs (strictly bounded) ──
+  drawChairs(chairsG,s);
+}
+
+function fanF(g,ox,oy,hDeg,dir,len,col,alpha){
+  const half=hDeg/2,r=Math.PI/180,steps=22;
+  let pts=[`M${ox},${oy}`];
+  for(let i=0;i<=steps;i++){
+    const a=(dir-half+i*(hDeg/steps))*r;
+    // clip to room boundaries
+    let ex=ox+Math.cos(a)*len, ey=oy+Math.sin(a)*len;
+    // clip to room walls x=52..468, y=22..474
+    if(ex<52)ex=52; if(ex>468)ex=468;
+    if(ey<22)ey=22; if(ey>474)ey=474;
+    pts.push(`L${ex},${ey}`);
+  }
+  pts.push('Z');
+  const p=mk('path');
+  p.setAttribute('d',pts.join(' '));
+  p.setAttribute('fill',col);p.setAttribute('fill-opacity',alpha);
+  p.setAttribute('stroke',col);p.setAttribute('stroke-opacity',alpha*2);p.setAttribute('stroke-width','0.8');
+  g.appendChild(p);
+  // axis label
+  const ar=dir*Math.PI/180;
+  const lx=ox+Math.cos(ar)*len*.52,ly=oy+Math.sin(ar)*len*.52;
+  if(ly>30&&ly<470&&lx>56&&lx<464){
+    const t=mk('text');t.setAttribute('x',lx);t.setAttribute('y',ly-5);
+    t.setAttribute('text-anchor','middle');t.setAttribute('fill',col);
+    t.setAttribute('font-family',"'IBM Plex Mono',monospace");t.setAttribute('font-size','7');t.setAttribute('opacity','0.58');
+    t.textContent=hDeg+'°H';g.appendChild(t);
+  }
+}
+
+function mainIcon(g,x,y,col,label){
+  const r=mk('rect');r.setAttribute('x',x-10);r.setAttribute('y',y-17);r.setAttribute('width','20');r.setAttribute('height','25');r.setAttribute('rx','3');
+  r.setAttribute('fill','#1a1000');r.setAttribute('stroke',col);r.setAttribute('stroke-width','2');g.appendChild(r);
+  const e=mk('ellipse');e.setAttribute('cx',x);e.setAttribute('cy',y-7);e.setAttribute('rx','5');e.setAttribute('ry','5');
+  e.setAttribute('fill','none');e.setAttribute('stroke',col);e.setAttribute('stroke-width','1.2');g.appendChild(e);
+  const c=mk('circle');c.setAttribute('cx',x);c.setAttribute('cy',y-7);c.setAttribute('r','1.7');c.setAttribute('fill',col);g.appendChild(c);
+  [[x-6,y+14],[x+6,y+14],[x,y+16]].forEach(([x2,y2])=>{
+    const l=mk('line');l.setAttribute('x1',x);l.setAttribute('y1',y+7);l.setAttribute('x2',x2);l.setAttribute('y2',y2);
+    l.setAttribute('stroke','#7a5010');l.setAttribute('stroke-width','1');l.setAttribute('opacity','0.65');g.appendChild(l);
+  });
+  const t=mk('text');t.setAttribute('x',x-12);t.setAttribute('y',y-20);
+  t.setAttribute('fill',col);t.setAttribute('font-family',"'IBM Plex Mono',monospace");t.setAttribute('font-size','8');t.setAttribute('font-weight','bold');
+  t.textContent=label;g.appendChild(t);
+}
+function ceilIcon(g,x,y,col,label){
+  const r=mk('rect');r.setAttribute('x',x-8);r.setAttribute('y',y-8);r.setAttribute('width','16');r.setAttribute('height','16');r.setAttribute('rx','3');
+  r.setAttribute('fill','#020810');r.setAttribute('stroke',col);r.setAttribute('stroke-width','2');g.appendChild(r);
+  const e=mk('ellipse');e.setAttribute('cx',x);e.setAttribute('cy',y);e.setAttribute('rx','4');e.setAttribute('ry','4');
+  e.setAttribute('fill','none');e.setAttribute('stroke',col);e.setAttribute('stroke-width','1.2');g.appendChild(e);
+  const c=mk('circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r','1.4');c.setAttribute('fill',col);g.appendChild(c);
+  const t=mk('text');t.setAttribute('x',x+10);t.setAttribute('y',y+4);
+  t.setAttribute('fill',col);t.setAttribute('font-family',"'IBM Plex Mono',monospace");t.setAttribute('font-size','7.5');t.textContent=label;g.appendChild(t);
+}
+function subIcon(g,x,y){
+  const r=mk('rect');r.setAttribute('x',x-18);r.setAttribute('y',y-10);r.setAttribute('width','36');r.setAttribute('height','22');r.setAttribute('rx','3');
+  r.setAttribute('fill','#120d20');r.setAttribute('stroke','#b88aff');r.setAttribute('stroke-width','2');g.appendChild(r);
+  const e=mk('ellipse');e.setAttribute('cx',x);e.setAttribute('cy',y);e.setAttribute('rx','8');e.setAttribute('ry','8');
+  e.setAttribute('fill','none');e.setAttribute('stroke','#b88aff');e.setAttribute('stroke-width','1.2');g.appendChild(e);
+  const t=mk('text');t.setAttribute('x',x);t.setAttribute('y',y+16);
+  t.setAttribute('text-anchor','middle');t.setAttribute('fill','#b88aff');t.setAttribute('font-family',"'IBM Plex Mono',monospace");t.setAttribute('font-size','7');t.textContent='SUB';g.appendChild(t);
+}
+function dimH(g,x1,x2,y,col,label){
+  const l=mk('line');l.setAttribute('x1',x1);l.setAttribute('y1',y);l.setAttribute('x2',x2);l.setAttribute('y2',y);
+  l.setAttribute('stroke',col);l.setAttribute('stroke-width','0.65');l.setAttribute('stroke-dasharray','3,2');l.setAttribute('opacity','0.62');g.appendChild(l);
+  [[x1],[x2]].forEach(([xv])=>{
+    const li=mk('line');li.setAttribute('x1',xv);li.setAttribute('y1',y-4);li.setAttribute('x2',xv);li.setAttribute('y2',y+4);
+    li.setAttribute('stroke',col);li.setAttribute('stroke-width','0.65');li.setAttribute('opacity','0.62');g.appendChild(li);
+  });
+  const t=mk('text');t.setAttribute('x',(x1+x2)/2);t.setAttribute('y',y-6);
+  t.setAttribute('text-anchor','middle');t.setAttribute('fill',col);t.setAttribute('font-family',"'IBM Plex Mono',monospace");t.setAttribute('font-size','7');t.textContent=label;g.appendChild(t);
+}
+
+// CHAIRS — strictly within room bounds
+// Room usable: x=62..456, y=249..423 (hard boundaries)
+// Seating layout computed from SEAT config
+function drawChairs(g,s){
+  const cw=s.cw,step=cw+s.cg,ch=18; // chair width, step, height
+  const blkW=s.perBlock*step-s.cg; // width of one block
+  // compute x positions
+  const x0=s.startX; // left block start
+  const x1=x0+blkW+s.aisleW; // center block start
+  const x2=x1+blkW+s.aisleW; // right block start
+  const xMax=456; // hard right boundary for chairs
+
+  s.rowY.forEach(ry=>{
+    // verify row doesn't exceed walkway boundary
+    if(ry+ch>426) return; // skip rows that would overflow into walkway
+    // Left block
+    for(let c=0;c<s.perBlock;c++){
+      const cx=x0+c*step;
+      if(cx+cw>184) break; // left block can't exceed aisle
+      chair(g,cx,ry,cw,ch);
+    }
+    // Center block
+    for(let c=0;c<s.perBlock;c++){
+      const cx=x1+c*step;
+      if(cx<186&&cx+cw>186) continue; // skip if overlapping aisle
+      if(cx+cw>xMax-s.aisleW-blkW) break;
+      chair(g,cx,ry,cw,ch);
+    }
+    // Right block — also leave space for FOH desk on last 1-2 rows
+    const isLastRow=ry===s.rowY[s.rowY.length-1];
+    const is2ndLastRow=ry===s.rowY[s.rowY.length-2];
+    for(let c=0;c<s.perBlock;c++){
+      const cx=x2+c*step;
+      if(cx+cw>xMax) break; // hard boundary
+      // FOH desk at approx x=384..456, y=395..446 — skip chairs that would overlap
+      if(cx+cw>384&&ry+ch>395) continue;
+      chair(g,cx,ry,cw,ch);
+    }
+  });
+
+  // FOH desk
+  const foh=mk('rect');foh.setAttribute('x','384');foh.setAttribute('y','396');foh.setAttribute('width','68');foh.setAttribute('height','40');foh.setAttribute('rx','3');
+  foh.setAttribute('fill','#0d1320');foh.setAttribute('stroke','#1e2d42');foh.setAttribute('stroke-width','1.2');g.appendChild(foh);
+  const foht=mk('text');foht.setAttribute('x','418');foht.setAttribute('y','418');foht.setAttribute('text-anchor','middle');
+  foht.setAttribute('fill','#2c3e58');foht.setAttribute('font-family',"'IBM Plex Mono',monospace");foht.setAttribute('font-size','7.5');foht.setAttribute('letter-spacing','1');foht.textContent='FOH DESK';g.appendChild(foht);
+
+  // Aisle labels
+  const aMidY=s.rowY[Math.floor(s.rowY.length/2)];
+  const aisle1X=x0+blkW+s.aisleW/2;
+  const aisle2X=x1+blkW+s.aisleW/2;
+  aLabel(g,aisle1X,aMidY,'AISLE');
+  aLabel(g,aisle2X,aMidY,'AISLE');
+}
+
+function chair(g,x,y,w,h){
+  const r=mk('rect');r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('rx','2');
+  r.setAttribute('fill','#1a2640');r.setAttribute('stroke','#2a3e5e');r.setAttribute('stroke-width','0.65');g.appendChild(r);
+}
+function aLabel(g,x,y,text){
+  const t=mk('text');t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor','middle');
+  t.setAttribute('fill','#1c2840');t.setAttribute('font-family',"'IBM Plex Mono',monospace");t.setAttribute('font-size','6.5');t.setAttribute('letter-spacing','1');
+  t.setAttribute('transform',`rotate(90,${x},${y})`);t.textContent=text;g.appendChild(t);
+}
+
+// ══════════ SIDE VIEW ══════════
+function drawSide(){
+  const cf=SPK[cfK],dl=SPK[dlK];
+  sideCone('s-cf-cone','s-cf-arc',167,52,cf.v,40,'#4a9eff');
+  sideCone('s-dl-cone','s-dl-arc',376,52,dl.v,55,'#2dd4aa');
+}
+
+function sideCone(cId,aId,ox,oy,vDeg,aimDeg,col){
+  const cg=document.getElementById(cId);clr(cg);
+  const ag=document.getElementById(aId);clr(ag);
+  const half=vDeg/2,floorY=151,rightX=493,leftX=60,r2d=Math.PI/180,len=125;
+  const ep=(a,mx)=>{
+    const rad=a*r2d;
+    let ex=ox+Math.cos(rad)*mx,ey=oy+Math.sin(rad)*mx;
+    if(ey>floorY){const t2=(floorY-oy)/Math.sin(rad);ex=ox+Math.cos(rad)*t2;ey=floorY;}
+    if(ex>rightX){const t2=(rightX-ox)/Math.cos(rad);ex=rightX;ey=oy+Math.sin(rad)*t2;}
+    if(ex<leftX&&Math.cos(rad)<0){const t2=(leftX-ox)/Math.cos(rad);ex=leftX;ey=oy+Math.sin(rad)*t2;}
+    return[ex,ey];
+  };
+  let pts=[`M${ox},${oy}`];
+  const[x0,y0]=ep(aimDeg-half,len);pts.push(`L${x0},${y0}`);
+  for(let i=1;i<=18;i++){const a=aimDeg-half+i*(vDeg/18);const[ex,ey]=ep(a,len);pts.push(`L${ex},${ey}`);}
+  pts.push('Z');
+  const p=mk('path');p.setAttribute('d',pts.join(' '));
+  p.setAttribute('fill',col);p.setAttribute('fill-opacity','0.1');
+  p.setAttribute('stroke',col);p.setAttribute('stroke-opacity','0.28');p.setAttribute('stroke-width','0.8');
+  cg.appendChild(p);
+  const[ax,ay]=ep(aimDeg,len*.88);
+  const al=mk('line');al.setAttribute('x1',ox);al.setAttribute('y1',oy);al.setAttribute('x2',ax);al.setAttribute('y2',ay);
+  al.setAttribute('stroke',col);al.setAttribute('stroke-width','1.2');al.setAttribute('stroke-dasharray','5,3');al.setAttribute('opacity','0.6');
+  cg.appendChild(al);
+  // angle arc
+  const arcR=26,a1r=(aimDeg-half)*r2d,a2r=(aimDeg+half)*r2d;
+  const pa=mk('path');
+  pa.setAttribute('d',`M${ox+Math.cos(a1r)*arcR},${oy+Math.sin(a1r)*arcR} A${arcR},${arcR} 0 ${vDeg>180?1:0} 1 ${ox+Math.cos(a2r)*arcR},${oy+Math.sin(a2r)*arcR}`);
+  pa.setAttribute('fill','none');pa.setAttribute('stroke',col);pa.setAttribute('stroke-width','0.9');pa.setAttribute('opacity','0.55');
+  ag.appendChild(pa);
+  const mar=aimDeg*r2d;
+  const tt=mk('text');tt.setAttribute('x',ox+Math.cos(mar)*(arcR+18)+4);tt.setAttribute('y',oy+Math.sin(mar)*(arcR+16));
+  tt.setAttribute('fill',col);tt.setAttribute('font-family',"'IBM Plex Mono',monospace");tt.setAttribute('font-size','8');tt.setAttribute('opacity','0.72');
+  tt.textContent=vDeg+'°V';ag.appendChild(tt);
+}
+
+function mk(tag){return document.createElementNS(NS,tag);}
+function clr(e){while(e.firstChild)e.removeChild(e.firstChild);}
+
+function showTab(name,el){
+  document.querySelectorAll('.tbb').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('pane-'+name).classList.add('active');
+}
+
+// init
+doSync();doRedraw();
+</script>
+</body>
+</html>
